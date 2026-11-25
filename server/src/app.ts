@@ -11,6 +11,8 @@ import { createErrorMiddleware } from './common/middleware/error.middleware.js';
 import { NotFoundError } from './common/errors/app-error.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createAdminRouter } from './modules/users/admin.routes.js';
+import { createDonorRouter } from './modules/donors/donor.routes.js';
+import { createHospitalRouter } from './modules/hospitals/hospital.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -70,6 +72,11 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   // 9. API Modules
   app.use('/api/auth', createAuthRouter(deps.authController, deps.authenticateMiddleware));
   app.use('/api/admin', createAdminRouter(deps.userController, deps.authenticateMiddleware));
+  app.use('/api/donors', createDonorRouter(deps.donorController, deps.authenticateMiddleware));
+  app.use(
+    '/api/hospitals',
+    createHospitalRouter(deps.hospitalController, deps.authenticateMiddleware),
+  );
 
   // 10. Additional custom or test routes
   if (options?.routes) {

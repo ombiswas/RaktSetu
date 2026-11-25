@@ -23,6 +23,18 @@ import {
 import { TokenService } from './modules/auth/token.service.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { AuthController } from './modules/auth/auth.controller.js';
+import {
+  MongoDonorRepository,
+  type DonorRepositoryPort,
+} from './modules/donors/donor.repository.js';
+import { DonorService } from './modules/donors/donor.service.js';
+import { DonorController } from './modules/donors/donor.controller.js';
+import {
+  MongoHospitalRepository,
+  type HospitalRepositoryPort,
+} from './modules/hospitals/hospital.repository.js';
+import { HospitalService } from './modules/hospitals/hospital.service.js';
+import { HospitalController } from './modules/hospitals/hospital.controller.js';
 import { createAuthenticateMiddleware } from './common/middleware/auth.middleware.js';
 import type { RequestHandler } from 'express';
 
@@ -41,6 +53,12 @@ export interface AppDependencies {
   tokenService: TokenService;
   authService: AuthService;
   authController: AuthController;
+  donorRepository: DonorRepositoryPort;
+  donorService: DonorService;
+  donorController: DonorController;
+  hospitalRepository: HospitalRepositoryPort;
+  hospitalService: HospitalService;
+  hospitalController: HospitalController;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -75,6 +93,15 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   const authController =
     overrides.authController ?? new AuthController(authService, userService, env);
 
+  const donorRepository = overrides.donorRepository ?? new MongoDonorRepository();
+  const donorService = overrides.donorService ?? new DonorService(donorRepository);
+  const donorController = overrides.donorController ?? new DonorController(donorService);
+
+  const hospitalRepository = overrides.hospitalRepository ?? new MongoHospitalRepository();
+  const hospitalService = overrides.hospitalService ?? new HospitalService(hospitalRepository);
+  const hospitalController =
+    overrides.hospitalController ?? new HospitalController(hospitalService);
+
   const authenticateMiddleware =
     overrides.authenticateMiddleware ?? createAuthenticateMiddleware(tokenService);
 
@@ -93,6 +120,12 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     tokenService,
     authService,
     authController,
+    donorRepository,
+    donorService,
+    donorController,
+    hospitalRepository,
+    hospitalService,
+    hospitalController,
     authenticateMiddleware,
   };
 }
