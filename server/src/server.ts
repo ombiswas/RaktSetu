@@ -1,0 +1,59 @@
+import mongoose from 'mongoose';
+import { validateEnv } from './config/env.js';
+import { createLogger } from './common/logger/logger.js';
+import { createContainer } from './container.js';
+import { createApp } from './app.js';
+
+const env = validateEnv();
+const logger = createLogger(env.LOG_LEVEL);
+
+async function startServer(): Promise<void> {
+  try {
+    logger.info('Connecting to MongoDB...');
+    await mongoose.connect(env.MONGO_URI);
+    logger.info('Connected to MongoDB.');
+
+    const container = createContainer({
+      env,
+      logger,
+      mongoConnection: mongoose.connection,
+    });
+
+    const app = createApp(container);
+
+    const server = app.listen(env.PORT, () => {
+      logger.info({ port: env.PORT, env: env.NODE_ENV }, 'RaktSetu Server running');
+    });
+
+    // Graceful Shutdown
+    const shutdown = async (signal: string): Promise<void> => {
+      logger.info({ signal }, 'Received shutdown signal, terminating server gracefully...');
+
+      server.close(async () => {
+        logger.info('HTTP server closed.');
+        try {
+          await mongoose.disconnect();
+          logger.info('MongoDB disconnected.');
+          process.exit(0);
+        } catch (err) {
+          logger.error({ err }, 'Error during MongoDB disconnection');
+          process.exit(1);
+        }
+      });
+
+      // Force shutdown if cleanup takes too long
+      setTimeout(() => {
+        logger.error('Forced shutdown due to timeout');
+        process.exit(1);
+      }, 10000).unref();
+    };
+
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+  } catch (error) {
+    logger.fatal({ err: error }, 'Failed to start server');
+    process.exit(1);
+  }
+}
+
+void startServer();
