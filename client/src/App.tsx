@@ -1,10 +1,13 @@
-import type { ReactElement } from "react";
+import React from 'react';
+import { RouterProvider } from 'react-router-dom';
+import { AppProviders } from './app/providers';
+import { router } from './app/router';
 
-export function App(): ReactElement {
+export function App(): React.ReactElement {
   return (
-    <div>
-      <h1>RaktSetu</h1>
-    </div>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   );
 }
 
