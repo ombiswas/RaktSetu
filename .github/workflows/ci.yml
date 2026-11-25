@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  server:
+    name: Server CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Server Check (Placeholder)
+        run: |
+          echo "Server CI placeholder - tests, linting, and typecheck to be added"
+
+  client:
+    name: Client CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Client Check (Placeholder)
+        run: |
+          echo "Client CI placeholder - tests, linting, and typecheck to be added"
+
+  ml-service:
+    name: ML Service CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: ML Service Check (Placeholder)
+        run: |
+          echo "ML Service CI placeholder - pytest, ruff, and typecheck to be added"
