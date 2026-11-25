@@ -13,6 +13,16 @@ export const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60000),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(100),
   BODY_LIMIT: z.string().default('100kb'),
+  JWT_SECRET: z
+    .string()
+    .min(16, 'JWT_SECRET must be at least 16 characters')
+    .default('dev-jwt-secret-with-minimum-length-for-raktsetu'),
+  JWT_EXPIRES_IN: z.string().default('15m'),
+  REFRESH_TOKEN_EXPIRES_IN_DAYS: z.coerce.number().int().positive().default(7),
+  PASSWORD_RESET_EXPIRES_IN_HOURS: z.coerce.number().int().positive().default(1),
+  BREVO_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default('noreply@raktsetu.org'),
+  APP_URL: z.string().default('http://localhost:5173'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

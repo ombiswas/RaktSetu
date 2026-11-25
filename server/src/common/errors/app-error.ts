@@ -11,6 +11,11 @@ export abstract class AppError extends Error {
   }
 }
 
+export class BadRequestError extends AppError {
+  readonly statusCode = 400;
+  readonly code = 'BAD_REQUEST';
+}
+
 export class ValidationError extends AppError {
   readonly statusCode = 400;
   readonly code = 'VALIDATION_ERROR';
