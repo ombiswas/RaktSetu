@@ -1,4 +1,5 @@
 import express, { type Express, type Request, type Response, type NextFunction } from 'express';
+import cookieParser from 'cookie-parser';
 import { requestIdMiddleware } from './common/middleware/request-id.middleware.js';
 import {
   helmet,
@@ -8,6 +9,8 @@ import {
 } from './common/middleware/security.middleware.js';
 import { createErrorMiddleware } from './common/middleware/error.middleware.js';
 import { NotFoundError } from './common/errors/app-error.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createAdminRouter } from './modules/users/admin.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -20,23 +23,26 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   // 1. Request ID tagging
   app.use(requestIdMiddleware);
 
-  // 2. Security headers
+  // 2. Cookie parser for httpOnly refresh tokens
+  app.use(cookieParser());
+
+  // 3. Security headers
   app.use(helmet());
 
-  // 3. CORS
+  // 4. CORS
   app.use(createCorsMiddleware(deps.env.CORS_ORIGIN));
 
-  // 4. Rate Limiting
+  // 5. Global Rate Limiting
   app.use(createRateLimiter(deps.env.RATE_LIMIT_WINDOW_MS, deps.env.RATE_LIMIT_MAX));
 
-  // 5. Body Parsing with size limits
+  // 6. Body Parsing with size limits
   app.use(express.json({ limit: deps.env.BODY_LIMIT }));
   app.use(express.urlencoded({ extended: true, limit: deps.env.BODY_LIMIT }));
 
-  // 6. Mongo Query Sanitization
+  // 7. Mongo Query Sanitization
   app.use(mongoSanitizeMiddleware);
 
-  // 7. Health & Readiness endpoints
+  // 8. Health & Readiness endpoints
   app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
       status: 'ok',
@@ -61,17 +67,21 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
     });
   });
 
-  // Custom or application routes
+  // 9. API Modules
+  app.use('/api/auth', createAuthRouter(deps.authController, deps.authenticateMiddleware));
+  app.use('/api/admin', createAdminRouter(deps.userController, deps.authenticateMiddleware));
+
+  // 10. Additional custom or test routes
   if (options?.routes) {
     options.routes(app);
   }
 
-  // 8. 404 Handler for undefined routes
+  // 11. 404 Handler for undefined routes
   app.use((req: Request, _res: Response, next: NextFunction) => {
     next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
   });
 
-  // 9. Central error handling
+  // 12. Central error handling
   app.use(createErrorMiddleware(deps.logger));
 
   return app;
