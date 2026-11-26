@@ -1,0 +1,2693 @@
+{
+  "seed": 1337,
+  "timestamp": "2026-11-26T03:15:29.050Z",
+  "numDonors": 300,
+  "numHospitals": 10,
+  "numRequests": 50,
+  "config": {
+    "baseResponsivenessShift": 0,
+    "noiseLevel": 0.5,
+    "distancePenaltyKm": 0.08,
+    "delayPerKmSeconds": 45,
+    "minDelaySeconds": 120,
+    "expiryWindowMinutes": 120,
+    "unitsNeededPerRequest": 2
+  },
+  "limitations": "Methodological limitation: The ground-truth response model evaluates latent donor altruism, transit readiness, and distance-decay friction that are unobserved by the model. Real human behavior may exhibit non-stationary fatigue or time-of-day availability shifts beyond this simulated process.",
+  "summaries": {
+    "baseline": {
+      "strategyName": "baseline",
+      "candidatesContacted": {
+        "mean": 3.5,
+        "ciLower": 3.02,
+        "ciUpper": 4.08
+      },
+      "responseRate": {
+        "mean": 68.671,
+        "ciLower": 62.171,
+        "ciUpper": 75.405
+      },
+      "timeToFirstPositiveMinutes": {
+        "mean": 5.415,
+        "ciLower": 4.83,
+        "ciUpper": 5.975
+      },
+      "timeToSufficientResponsesMinutes": {
+        "mean": 6.901,
+        "ciLower": 6.222,
+        "ciUpper": 7.556
+      },
+      "fulfilmentRate": {
+        "mean": 100,
+        "ciLower": 100,
+        "ciUpper": 100
+      },
+      "meanDistanceKm": {
+        "mean": 5.32,
+        "ciLower": 4.662,
+        "ciUpper": 6.004
+      },
+      "medianDistanceKm": {
+        "mean": 5.834,
+        "ciLower": 5.11,
+        "ciUpper": 6.538
+      },
+      "radiusExpansionFrequency": {
+        "mean": 0.78,
+        "ciLower": 0.6,
+        "ciUpper": 0.96
+      }
+    },
+    "geo_only": {
+      "strategyName": "geo_only",
+      "candidatesContacted": {
+        "mean": 3.54,
+        "ciLower": 3.06,
+        "ciUpper": 4.1
+      },
+      "responseRate": {
+        "mean": 67.671,
+        "ciLower": 60.6,
+        "ciUpper": 74.538
+      },
+      "timeToFirstPositiveMinutes": {
+        "mean": 5.46,
+        "ciLower": 4.867,
+        "ciUpper": 6.019
+      },
+      "timeToSufficientResponsesMinutes": {
+        "mean": 6.967,
+        "ciLower": 6.291,
+        "ciUpper": 7.632
+      },
+      "fulfilmentRate": {
+        "mean": 100,
+        "ciLower": 100,
+        "ciUpper": 100
+      },
+      "meanDistanceKm": {
+        "mean": 5.334,
+        "ciLower": 4.682,
+        "ciUpper": 6.026
+      },
+      "medianDistanceKm": {
+        "mean": 5.834,
+        "ciLower": 5.11,
+        "ciUpper": 6.538
+      },
+      "radiusExpansionFrequency": {
+        "mean": 0.78,
+        "ciLower": 0.6,
+        "ciUpper": 0.96
+      },
+      "pairedAgainstBaseline": {
+        "candidatesContacted": {
+          "metricName": "",
+          "baselineMean": 3.5,
+          "strategyMean": 3.54,
+          "absoluteDiff": 0.04,
+          "relativeDiffPercent": 1.14,
+          "pValuePaired": 0.3173,
+          "ciDifference": [
+            0,
+            0.12
+          ]
+        },
+        "timeToSufficientMinutes": {
+          "metricName": "",
+          "baselineMean": 6.901,
+          "strategyMean": 6.967,
+          "absoluteDiff": 0.066,
+          "relativeDiffPercent": 0.96,
+          "pValuePaired": 0.2937,
+          "ciDifference": [
+            -0.05,
+            0.195
+          ]
+        },
+        "fulfilmentRate": {
+          "metricName": "",
+          "baselineMean": 100,
+          "strategyMean": 100,
+          "absoluteDiff": 0,
+          "relativeDiffPercent": 0,
+          "pValuePaired": 1,
+          "ciDifference": [
+            0,
+            0
+          ]
+        },
+        "meanDistanceKm": {
+          "metricName": "",
+          "baselineMean": 5.32,
+          "strategyMean": 5.334,
+          "absoluteDiff": 0.014,
+          "relativeDiffPercent": 0.26,
+          "pValuePaired": 0.1743,
+          "ciDifference": [
+            0,
+            0.038
+          ]
+        }
+      }
+    },
+    "ml_only": {
+      "strategyName": "ml_only",
+      "candidatesContacted": {
+        "mean": 3.48,
+        "ciLower": 3.02,
+        "ciUpper": 3.98
+      },
+      "responseRate": {
+        "mean": 67.871,
+        "ciLower": 61.433,
+        "ciUpper": 74.419
+      },
+      "timeToFirstPositiveMinutes": {
+        "mean": 6.512,
+        "ciLower": 5.782,
+        "ciUpper": 7.223
+      },
+      "timeToSufficientResponsesMinutes": {
+        "mean": 8.388,
+        "ciLower": 7.513,
+        "ciUpper": 9.259
+      },
+      "fulfilmentRate": {
+        "mean": 100,
+        "ciLower": 100,
+        "ciUpper": 100
+      },
+      "meanDistanceKm": {
+        "mean": 7.722,
+        "ciLower": 6.982,
+        "ciUpper": 8.526
+      },
+      "medianDistanceKm": {
+        "mean": 8.316,
+        "ciLower": 7.478,
+        "ciUpper": 9.178
+      },
+      "radiusExpansionFrequency": {
+        "mean": 1.58,
+        "ciLower": 1.36,
+        "ciUpper": 1.8
+      },
+      "pairedAgainstBaseline": {
+        "candidatesContacted": {
+          "metricName": "",
+          "baselineMean": 3.5,
+          "strategyMean": 3.48,
+          "absoluteDiff": -0.02,
+          "relativeDiffPercent": -0.57,
+          "pValuePaired": 0.8631,
+          "ciDifference": [
+            -0.22,
+            0.24
+          ]
+        },
+        "timeToSufficientMinutes": {
+          "metricName": "",
+          "baselineMean": 6.901,
+          "strategyMean": 8.388,
+          "absoluteDiff": 1.487,
+          "relativeDiffPercent": 21.55,
+          "pValuePaired": 0.0001,
+          "ciDifference": [
+            0.864,
+            2.127
+          ]
+        },
+        "fulfilmentRate": {
+          "metricName": "",
+          "baselineMean": 100,
+          "strategyMean": 100,
+          "absoluteDiff": 0,
+          "relativeDiffPercent": 0,
+          "pValuePaired": 1,
+          "ciDifference": [
+            0,
+            0
+          ]
+        },
+        "meanDistanceKm": {
+          "metricName": "",
+          "baselineMean": 5.32,
+          "strategyMean": 7.722,
+          "absoluteDiff": 2.402,
+          "relativeDiffPercent": 45.15,
+          "pValuePaired": 0.0001,
+          "ciDifference": [
+            1.914,
+            2.918
+          ]
+        }
+      }
+    },
+    "hybrid": {
+      "strategyName": "hybrid",
+      "candidatesContacted": {
+        "mean": 3.52,
+        "ciLower": 3.04,
+        "ciUpper": 4.06
+      },
+      "responseRate": {
+        "mean": 67.767,
+        "ciLower": 60.867,
+        "ciUpper": 74.333
+      },
+      "timeToFirstPositiveMinutes": {
+        "mean": 5.596,
+        "ciLower": 5,
+        "ciUpper": 6.169
+      },
+      "timeToSufficientResponsesMinutes": {
+        "mean": 7.19,
+        "ciLower": 6.47,
+        "ciUpper": 7.855
+      },
+      "fulfilmentRate": {
+        "mean": 100,
+        "ciLower": 100,
+        "ciUpper": 100
+      },
+      "meanDistanceKm": {
+        "mean": 5.706,
+        "ciLower": 5.052,
+        "ciUpper": 6.41
+      },
+      "medianDistanceKm": {
+        "mean": 6.148,
+        "ciLower": 5.402,
+        "ciUpper": 6.894
+      },
+      "radiusExpansionFrequency": {
+        "mean": 0.96,
+        "ciLower": 0.78,
+        "ciUpper": 1.16
+      },
+      "pairedAgainstBaseline": {
+        "candidatesContacted": {
+          "metricName": "",
+          "baselineMean": 3.5,
+          "strategyMean": 3.52,
+          "absoluteDiff": 0.02,
+          "relativeDiffPercent": 0.57,
+          "pValuePaired": 0.8202,
+          "ciDifference": [
+            -0.14,
+            0.2
+          ]
+        },
+        "timeToSufficientMinutes": {
+          "metricName": "",
+          "baselineMean": 6.901,
+          "strategyMean": 7.19,
+          "absoluteDiff": 0.289,
+          "relativeDiffPercent": 4.18,
+          "pValuePaired": 0.1184,
+          "ciDifference": [
+            -0.039,
+            0.648
+          ]
+        },
+        "fulfilmentRate": {
+          "metricName": "",
+          "baselineMean": 100,
+          "strategyMean": 100,
+          "absoluteDiff": 0,
+          "relativeDiffPercent": 0,
+          "pValuePaired": 1,
+          "ciDifference": [
+            0,
+            0
+          ]
+        },
+        "meanDistanceKm": {
+          "metricName": "",
+          "baselineMean": 5.32,
+          "strategyMean": 5.706,
+          "absoluteDiff": 0.386,
+          "relativeDiffPercent": 7.26,
+          "pValuePaired": 0.0001,
+          "ciDifference": [
+            0.238,
+            0.55
+          ]
+        }
+      }
+    }
+  },
+  "requestLevelData": [
+    {
+      "requestId": "req-1",
+      "bloodGroup": "B+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 95,
+          "timeToSufficientResponsesSeconds": 193,
+          "fulfilled": true,
+          "meanDistanceKm": 1.7,
+          "medianDistanceKm": 2.9,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 95,
+          "timeToSufficientResponsesSeconds": 193,
+          "fulfilled": true,
+          "meanDistanceKm": 1.7,
+          "medianDistanceKm": 2.9,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 376,
+          "timeToSufficientResponsesSeconds": 376,
+          "fulfilled": true,
+          "meanDistanceKm": 3.9,
+          "medianDistanceKm": 5.3,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 95,
+          "timeToSufficientResponsesSeconds": 193,
+          "fulfilled": true,
+          "meanDistanceKm": 1.7,
+          "medianDistanceKm": 2.9,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-2",
+      "bloodGroup": "B-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 234,
+          "timeToSufficientResponsesSeconds": 234,
+          "fulfilled": true,
+          "meanDistanceKm": 2.3,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 234,
+          "timeToSufficientResponsesSeconds": 234,
+          "fulfilled": true,
+          "meanDistanceKm": 2.3,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 218,
+          "timeToSufficientResponsesSeconds": 218,
+          "fulfilled": true,
+          "meanDistanceKm": 3.1,
+          "medianDistanceKm": 2.7,
+          "radiusExpansions": 0
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 218,
+          "timeToSufficientResponsesSeconds": 218,
+          "fulfilled": true,
+          "meanDistanceKm": 3.1,
+          "medianDistanceKm": 2.7,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-3",
+      "bloodGroup": "B+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 432,
+          "timeToSufficientResponsesSeconds": 451,
+          "fulfilled": true,
+          "meanDistanceKm": 5.8,
+          "medianDistanceKm": 6.5,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 432,
+          "timeToSufficientResponsesSeconds": 451,
+          "fulfilled": true,
+          "meanDistanceKm": 5.8,
+          "medianDistanceKm": 6.5,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 351,
+          "timeToSufficientResponsesSeconds": 351,
+          "fulfilled": true,
+          "meanDistanceKm": 10,
+          "medianDistanceKm": 11.9,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 323,
+          "timeToSufficientResponsesSeconds": 323,
+          "fulfilled": true,
+          "meanDistanceKm": 5.8,
+          "medianDistanceKm": 6.5,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-4",
+      "bloodGroup": "AB-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 356,
+          "timeToSufficientResponsesSeconds": 394,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 356,
+          "timeToSufficientResponsesSeconds": 394,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 356,
+          "timeToSufficientResponsesSeconds": 394,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 356,
+          "timeToSufficientResponsesSeconds": 394,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-5",
+      "bloodGroup": "AB+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 264,
+          "timeToSufficientResponsesSeconds": 332,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 264,
+          "timeToSufficientResponsesSeconds": 332,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 431,
+          "timeToSufficientResponsesSeconds": 431,
+          "fulfilled": true,
+          "meanDistanceKm": 10.1,
+          "medianDistanceKm": 11,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 264,
+          "timeToSufficientResponsesSeconds": 332,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-6",
+      "bloodGroup": "O-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 486,
+          "timeToSufficientResponsesSeconds": 565,
+          "fulfilled": true,
+          "meanDistanceKm": 7.7,
+          "medianDistanceKm": 9.1,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 486,
+          "timeToSufficientResponsesSeconds": 493,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 9.1,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 271,
+          "timeToSufficientResponsesSeconds": 271,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 9.1,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 486,
+          "timeToSufficientResponsesSeconds": 493,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 9.1,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-7",
+      "bloodGroup": "AB-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 191,
+          "timeToSufficientResponsesSeconds": 248,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 191,
+          "timeToSufficientResponsesSeconds": 248,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 191,
+          "timeToSufficientResponsesSeconds": 248,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 191,
+          "timeToSufficientResponsesSeconds": 248,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-8",
+      "bloodGroup": "O-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 12,
+          "responseRate": 16.666666666666664,
+          "timeToFirstPositiveSeconds": 568,
+          "timeToSufficientResponsesSeconds": 568,
+          "fulfilled": true,
+          "meanDistanceKm": 8.5,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 12,
+          "responseRate": 16.666666666666664,
+          "timeToFirstPositiveSeconds": 510,
+          "timeToSufficientResponsesSeconds": 510,
+          "fulfilled": true,
+          "meanDistanceKm": 8.5,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 12,
+          "responseRate": 16.666666666666664,
+          "timeToFirstPositiveSeconds": 589,
+          "timeToSufficientResponsesSeconds": 589,
+          "fulfilled": true,
+          "meanDistanceKm": 12.3,
+          "medianDistanceKm": 12.9,
+          "radiusExpansions": 3
+        },
+        "hybrid": {
+          "candidatesContacted": 12,
+          "responseRate": 16.666666666666664,
+          "timeToFirstPositiveSeconds": 589,
+          "timeToSufficientResponsesSeconds": 589,
+          "fulfilled": true,
+          "meanDistanceKm": 9.8,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 3
+        }
+      }
+    },
+    {
+      "requestId": "req-9",
+      "bloodGroup": "AB+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 581,
+          "timeToSufficientResponsesSeconds": 596,
+          "fulfilled": true,
+          "meanDistanceKm": 9.1,
+          "medianDistanceKm": 10.2,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 581,
+          "timeToSufficientResponsesSeconds": 596,
+          "fulfilled": true,
+          "meanDistanceKm": 9.1,
+          "medianDistanceKm": 10.2,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 750,
+          "timeToSufficientResponsesSeconds": 756,
+          "fulfilled": true,
+          "meanDistanceKm": 13.9,
+          "medianDistanceKm": 14.7,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 513,
+          "timeToSufficientResponsesSeconds": 513,
+          "fulfilled": true,
+          "meanDistanceKm": 9.4,
+          "medianDistanceKm": 10.2,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-10",
+      "bloodGroup": "AB+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 507,
+          "timeToSufficientResponsesSeconds": 825,
+          "fulfilled": true,
+          "meanDistanceKm": 9.8,
+          "medianDistanceKm": 10.6,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 507,
+          "timeToSufficientResponsesSeconds": 825,
+          "fulfilled": true,
+          "meanDistanceKm": 9.8,
+          "medianDistanceKm": 10.6,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 661,
+          "timeToSufficientResponsesSeconds": 661,
+          "fulfilled": true,
+          "meanDistanceKm": 11.7,
+          "medianDistanceKm": 13.3,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 507,
+          "timeToSufficientResponsesSeconds": 661,
+          "fulfilled": true,
+          "meanDistanceKm": 10.2,
+          "medianDistanceKm": 12,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-11",
+      "bloodGroup": "O-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 261,
+          "timeToSufficientResponsesSeconds": 375,
+          "fulfilled": true,
+          "meanDistanceKm": 3.5,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 261,
+          "timeToSufficientResponsesSeconds": 375,
+          "fulfilled": true,
+          "meanDistanceKm": 3.5,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 537,
+          "timeToSufficientResponsesSeconds": 581,
+          "fulfilled": true,
+          "meanDistanceKm": 10.8,
+          "medianDistanceKm": 11.2,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 347,
+          "timeToSufficientResponsesSeconds": 390,
+          "fulfilled": true,
+          "meanDistanceKm": 5.7,
+          "medianDistanceKm": 6,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-12",
+      "bloodGroup": "A+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 241,
+          "timeToSufficientResponsesSeconds": 290,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 241,
+          "timeToSufficientResponsesSeconds": 290,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 215,
+          "timeToSufficientResponsesSeconds": 215,
+          "fulfilled": true,
+          "meanDistanceKm": 3.4,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 241,
+          "timeToSufficientResponsesSeconds": 290,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-13",
+      "bloodGroup": "O+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 187,
+          "timeToSufficientResponsesSeconds": 312,
+          "fulfilled": true,
+          "meanDistanceKm": 3.3,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 187,
+          "timeToSufficientResponsesSeconds": 312,
+          "fulfilled": true,
+          "meanDistanceKm": 3.3,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 206,
+          "timeToSufficientResponsesSeconds": 206,
+          "fulfilled": true,
+          "meanDistanceKm": 5.3,
+          "medianDistanceKm": 5,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 257,
+          "timeToSufficientResponsesSeconds": 365,
+          "fulfilled": true,
+          "meanDistanceKm": 3.3,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-14",
+      "bloodGroup": "B+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 253,
+          "timeToSufficientResponsesSeconds": 318,
+          "fulfilled": true,
+          "meanDistanceKm": 3.9,
+          "medianDistanceKm": 4.6,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 253,
+          "timeToSufficientResponsesSeconds": 318,
+          "fulfilled": true,
+          "meanDistanceKm": 3.9,
+          "medianDistanceKm": 4.6,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 492,
+          "timeToSufficientResponsesSeconds": 492,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 9.6,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 106,
+          "timeToSufficientResponsesSeconds": 501,
+          "fulfilled": true,
+          "meanDistanceKm": 4.8,
+          "medianDistanceKm": 4.6,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-15",
+      "bloodGroup": "O-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 374,
+          "timeToSufficientResponsesSeconds": 374,
+          "fulfilled": true,
+          "meanDistanceKm": 6.1,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 397,
+          "timeToSufficientResponsesSeconds": 415,
+          "fulfilled": true,
+          "meanDistanceKm": 6.2,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 374,
+          "timeToSufficientResponsesSeconds": 374,
+          "fulfilled": true,
+          "meanDistanceKm": 9.4,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 352,
+          "timeToSufficientResponsesSeconds": 434,
+          "fulfilled": true,
+          "meanDistanceKm": 6.1,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-16",
+      "bloodGroup": "A-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 450,
+          "timeToSufficientResponsesSeconds": 672,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 450,
+          "timeToSufficientResponsesSeconds": 672,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 450,
+          "timeToSufficientResponsesSeconds": 736,
+          "fulfilled": true,
+          "meanDistanceKm": 10.3,
+          "medianDistanceKm": 11,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 450,
+          "timeToSufficientResponsesSeconds": 672,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-17",
+      "bloodGroup": "B-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 294,
+          "timeToSufficientResponsesSeconds": 326,
+          "fulfilled": true,
+          "meanDistanceKm": 4.5,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 294,
+          "timeToSufficientResponsesSeconds": 326,
+          "fulfilled": true,
+          "meanDistanceKm": 4.5,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 563,
+          "timeToSufficientResponsesSeconds": 563,
+          "fulfilled": true,
+          "meanDistanceKm": 7.7,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 282,
+          "timeToSufficientResponsesSeconds": 526,
+          "fulfilled": true,
+          "meanDistanceKm": 6.2,
+          "medianDistanceKm": 5.1,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-18",
+      "bloodGroup": "A+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 230,
+          "timeToSufficientResponsesSeconds": 230,
+          "fulfilled": true,
+          "meanDistanceKm": 2.4,
+          "medianDistanceKm": 2.9,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 230,
+          "timeToSufficientResponsesSeconds": 230,
+          "fulfilled": true,
+          "meanDistanceKm": 2.4,
+          "medianDistanceKm": 2.9,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 389,
+          "timeToSufficientResponsesSeconds": 392,
+          "fulfilled": true,
+          "meanDistanceKm": 4.5,
+          "medianDistanceKm": 5.8,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 237,
+          "timeToSufficientResponsesSeconds": 237,
+          "fulfilled": true,
+          "meanDistanceKm": 2.4,
+          "medianDistanceKm": 3.1,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-19",
+      "bloodGroup": "AB-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 213,
+          "timeToSufficientResponsesSeconds": 368,
+          "fulfilled": true,
+          "meanDistanceKm": 3.7,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 213,
+          "timeToSufficientResponsesSeconds": 368,
+          "fulfilled": true,
+          "meanDistanceKm": 3.7,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 213,
+          "timeToSufficientResponsesSeconds": 578,
+          "fulfilled": true,
+          "meanDistanceKm": 7.6,
+          "medianDistanceKm": 8.6,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 213,
+          "timeToSufficientResponsesSeconds": 307,
+          "fulfilled": true,
+          "meanDistanceKm": 4.8,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-20",
+      "bloodGroup": "AB+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 323,
+          "timeToSufficientResponsesSeconds": 572,
+          "fulfilled": true,
+          "meanDistanceKm": 7.6,
+          "medianDistanceKm": 7.7,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 323,
+          "timeToSufficientResponsesSeconds": 572,
+          "fulfilled": true,
+          "meanDistanceKm": 7.6,
+          "medianDistanceKm": 7.7,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 428,
+          "timeToSufficientResponsesSeconds": 834,
+          "fulfilled": true,
+          "meanDistanceKm": 9.6,
+          "medianDistanceKm": 10.6,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 377,
+          "timeToSufficientResponsesSeconds": 561,
+          "fulfilled": true,
+          "meanDistanceKm": 7.4,
+          "medianDistanceKm": 7.7,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-21",
+      "bloodGroup": "B-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 158,
+          "timeToSufficientResponsesSeconds": 221,
+          "fulfilled": true,
+          "meanDistanceKm": 1.6,
+          "medianDistanceKm": 2.7,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 158,
+          "timeToSufficientResponsesSeconds": 221,
+          "fulfilled": true,
+          "meanDistanceKm": 1.6,
+          "medianDistanceKm": 2.7,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 158,
+          "timeToSufficientResponsesSeconds": 337,
+          "fulfilled": true,
+          "meanDistanceKm": 3.1,
+          "medianDistanceKm": 5.6,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 158,
+          "timeToSufficientResponsesSeconds": 221,
+          "fulfilled": true,
+          "meanDistanceKm": 1.6,
+          "medianDistanceKm": 2.7,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-22",
+      "bloodGroup": "AB-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 386,
+          "fulfilled": true,
+          "meanDistanceKm": 4.7,
+          "medianDistanceKm": 4.4,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 386,
+          "fulfilled": true,
+          "meanDistanceKm": 4.7,
+          "medianDistanceKm": 4.4,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 445,
+          "fulfilled": true,
+          "meanDistanceKm": 4.7,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 386,
+          "fulfilled": true,
+          "meanDistanceKm": 4.7,
+          "medianDistanceKm": 4.4,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-23",
+      "bloodGroup": "A+",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 180,
+          "timeToSufficientResponsesSeconds": 339,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 180,
+          "timeToSufficientResponsesSeconds": 339,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 254,
+          "timeToSufficientResponsesSeconds": 569,
+          "fulfilled": true,
+          "meanDistanceKm": 4,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 254,
+          "timeToSufficientResponsesSeconds": 265,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-24",
+      "bloodGroup": "O-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 329,
+          "timeToSufficientResponsesSeconds": 387,
+          "fulfilled": true,
+          "meanDistanceKm": 4.8,
+          "medianDistanceKm": 5,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 329,
+          "timeToSufficientResponsesSeconds": 387,
+          "fulfilled": true,
+          "meanDistanceKm": 4.8,
+          "medianDistanceKm": 5,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 286,
+          "timeToSufficientResponsesSeconds": 286,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 329,
+          "timeToSufficientResponsesSeconds": 387,
+          "fulfilled": true,
+          "meanDistanceKm": 4.8,
+          "medianDistanceKm": 5,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-25",
+      "bloodGroup": "A-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 365,
+          "timeToSufficientResponsesSeconds": 554,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 365,
+          "timeToSufficientResponsesSeconds": 554,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 365,
+          "timeToSufficientResponsesSeconds": 554,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 365,
+          "timeToSufficientResponsesSeconds": 554,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-26",
+      "bloodGroup": "B-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 371,
+          "timeToSufficientResponsesSeconds": 429,
+          "fulfilled": true,
+          "meanDistanceKm": 4.1,
+          "medianDistanceKm": 4.2,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 371,
+          "timeToSufficientResponsesSeconds": 429,
+          "fulfilled": true,
+          "meanDistanceKm": 4.1,
+          "medianDistanceKm": 4.2,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 372,
+          "timeToSufficientResponsesSeconds": 707,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 11.3,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 372,
+          "timeToSufficientResponsesSeconds": 453,
+          "fulfilled": true,
+          "meanDistanceKm": 4.9,
+          "medianDistanceKm": 5.1,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-27",
+      "bloodGroup": "AB-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 493,
+          "timeToSufficientResponsesSeconds": 706,
+          "fulfilled": true,
+          "meanDistanceKm": 9.5,
+          "medianDistanceKm": 9.5,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 493,
+          "timeToSufficientResponsesSeconds": 706,
+          "fulfilled": true,
+          "meanDistanceKm": 9.5,
+          "medianDistanceKm": 9.5,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 541,
+          "timeToSufficientResponsesSeconds": 754,
+          "fulfilled": true,
+          "meanDistanceKm": 11.2,
+          "medianDistanceKm": 10.9,
+          "radiusExpansions": 3
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 541,
+          "timeToSufficientResponsesSeconds": 725,
+          "fulfilled": true,
+          "meanDistanceKm": 10.7,
+          "medianDistanceKm": 10.9,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-28",
+      "bloodGroup": "B-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 364,
+          "timeToSufficientResponsesSeconds": 451,
+          "fulfilled": true,
+          "meanDistanceKm": 5.9,
+          "medianDistanceKm": 5.9,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 364,
+          "timeToSufficientResponsesSeconds": 451,
+          "fulfilled": true,
+          "meanDistanceKm": 5.9,
+          "medianDistanceKm": 5.9,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 357,
+          "timeToSufficientResponsesSeconds": 500,
+          "fulfilled": true,
+          "meanDistanceKm": 8.6,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 357,
+          "timeToSufficientResponsesSeconds": 418,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.1,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-29",
+      "bloodGroup": "AB+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 7,
+          "responseRate": 28.57142857142857,
+          "timeToFirstPositiveSeconds": 572,
+          "timeToSufficientResponsesSeconds": 572,
+          "fulfilled": true,
+          "meanDistanceKm": 10.6,
+          "medianDistanceKm": 11.2,
+          "radiusExpansions": 2
+        },
+        "geo_only": {
+          "candidatesContacted": 7,
+          "responseRate": 28.57142857142857,
+          "timeToFirstPositiveSeconds": 629,
+          "timeToSufficientResponsesSeconds": 705,
+          "fulfilled": true,
+          "meanDistanceKm": 10.6,
+          "medianDistanceKm": 11.2,
+          "radiusExpansions": 2
+        },
+        "ml_only": {
+          "candidatesContacted": 7,
+          "responseRate": 28.57142857142857,
+          "timeToFirstPositiveSeconds": 758,
+          "timeToSufficientResponsesSeconds": 880,
+          "fulfilled": true,
+          "meanDistanceKm": 13.7,
+          "medianDistanceKm": 14.2,
+          "radiusExpansions": 3
+        },
+        "hybrid": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 618,
+          "timeToSufficientResponsesSeconds": 618,
+          "fulfilled": true,
+          "meanDistanceKm": 10.4,
+          "medianDistanceKm": 11.6,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-30",
+      "bloodGroup": "AB-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 200,
+          "timeToSufficientResponsesSeconds": 200,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 200,
+          "timeToSufficientResponsesSeconds": 200,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 200,
+          "timeToSufficientResponsesSeconds": 200,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 200,
+          "timeToSufficientResponsesSeconds": 200,
+          "fulfilled": true,
+          "meanDistanceKm": 3,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-31",
+      "bloodGroup": "AB-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 380,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 380,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 8,
+          "responseRate": 25,
+          "timeToFirstPositiveSeconds": 513,
+          "timeToSufficientResponsesSeconds": 825,
+          "fulfilled": true,
+          "meanDistanceKm": 10.9,
+          "medianDistanceKm": 10.4,
+          "radiusExpansions": 3
+        },
+        "hybrid": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 449,
+          "timeToSufficientResponsesSeconds": 478,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8,
+          "radiusExpansions": 2
+        }
+      }
+    },
+    {
+      "requestId": "req-32",
+      "bloodGroup": "B+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 409,
+          "timeToSufficientResponsesSeconds": 409,
+          "fulfilled": true,
+          "meanDistanceKm": 6.4,
+          "medianDistanceKm": 6.5,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 405,
+          "timeToSufficientResponsesSeconds": 405,
+          "fulfilled": true,
+          "meanDistanceKm": 6.4,
+          "medianDistanceKm": 6.5,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 408,
+          "timeToSufficientResponsesSeconds": 408,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 408,
+          "timeToSufficientResponsesSeconds": 408,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-33",
+      "bloodGroup": "AB-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 8,
+          "responseRate": 25,
+          "timeToFirstPositiveSeconds": 481,
+          "timeToSufficientResponsesSeconds": 499,
+          "fulfilled": true,
+          "meanDistanceKm": 5.6,
+          "medianDistanceKm": 6.1,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 8,
+          "responseRate": 25,
+          "timeToFirstPositiveSeconds": 452,
+          "timeToSufficientResponsesSeconds": 528,
+          "fulfilled": true,
+          "meanDistanceKm": 5.6,
+          "medianDistanceKm": 6.1,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 6,
+          "responseRate": 33.33333333333333,
+          "timeToFirstPositiveSeconds": 303,
+          "timeToSufficientResponsesSeconds": 740,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 8.1,
+          "radiusExpansions": 3
+        },
+        "hybrid": {
+          "candidatesContacted": 8,
+          "responseRate": 25,
+          "timeToFirstPositiveSeconds": 481,
+          "timeToSufficientResponsesSeconds": 507,
+          "fulfilled": true,
+          "meanDistanceKm": 5.8,
+          "medianDistanceKm": 6.1,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-34",
+      "bloodGroup": "O+",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 230,
+          "timeToSufficientResponsesSeconds": 311,
+          "fulfilled": true,
+          "meanDistanceKm": 4.1,
+          "medianDistanceKm": 4.3,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 230,
+          "timeToSufficientResponsesSeconds": 330,
+          "fulfilled": true,
+          "meanDistanceKm": 4.1,
+          "medianDistanceKm": 4.3,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 319,
+          "timeToSufficientResponsesSeconds": 330,
+          "fulfilled": true,
+          "meanDistanceKm": 4.2,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 0
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 230,
+          "timeToSufficientResponsesSeconds": 330,
+          "fulfilled": true,
+          "meanDistanceKm": 4.2,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-35",
+      "bloodGroup": "O-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 242,
+          "timeToSufficientResponsesSeconds": 359,
+          "fulfilled": true,
+          "meanDistanceKm": 4.9,
+          "medianDistanceKm": 5.3,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 242,
+          "timeToSufficientResponsesSeconds": 359,
+          "fulfilled": true,
+          "meanDistanceKm": 4.9,
+          "medianDistanceKm": 5.3,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 288,
+          "timeToSufficientResponsesSeconds": 650,
+          "fulfilled": true,
+          "meanDistanceKm": 7.5,
+          "medianDistanceKm": 9.7,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 288,
+          "timeToSufficientResponsesSeconds": 314,
+          "fulfilled": true,
+          "meanDistanceKm": 4.9,
+          "medianDistanceKm": 5.3,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-36",
+      "bloodGroup": "AB-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 229,
+          "timeToSufficientResponsesSeconds": 229,
+          "fulfilled": true,
+          "meanDistanceKm": 3.2,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 229,
+          "timeToSufficientResponsesSeconds": 229,
+          "fulfilled": true,
+          "meanDistanceKm": 3.2,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 269,
+          "timeToSufficientResponsesSeconds": 407,
+          "fulfilled": true,
+          "meanDistanceKm": 4.7,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 269,
+          "timeToSufficientResponsesSeconds": 316,
+          "fulfilled": true,
+          "meanDistanceKm": 3.5,
+          "medianDistanceKm": 3.3,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-37",
+      "bloodGroup": "A-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 414,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 425,
+          "timeToSufficientResponsesSeconds": 484,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 619,
+          "timeToSufficientResponsesSeconds": 690,
+          "fulfilled": true,
+          "meanDistanceKm": 11.2,
+          "medianDistanceKm": 12.5,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 425,
+          "timeToSufficientResponsesSeconds": 484,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 7.3,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-38",
+      "bloodGroup": "A-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 532,
+          "fulfilled": true,
+          "meanDistanceKm": 7.4,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 532,
+          "fulfilled": true,
+          "meanDistanceKm": 7.4,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 542,
+          "fulfilled": true,
+          "meanDistanceKm": 8.6,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 380,
+          "timeToSufficientResponsesSeconds": 532,
+          "fulfilled": true,
+          "meanDistanceKm": 7.4,
+          "medianDistanceKm": 8.2,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-39",
+      "bloodGroup": "O+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 242,
+          "timeToSufficientResponsesSeconds": 494,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 242,
+          "timeToSufficientResponsesSeconds": 494,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 523,
+          "timeToSufficientResponsesSeconds": 836,
+          "fulfilled": true,
+          "meanDistanceKm": 7.7,
+          "medianDistanceKm": 9.3,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 242,
+          "timeToSufficientResponsesSeconds": 821,
+          "fulfilled": true,
+          "meanDistanceKm": 7.2,
+          "medianDistanceKm": 8.4,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-40",
+      "bloodGroup": "O-",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 247,
+          "timeToSufficientResponsesSeconds": 247,
+          "fulfilled": true,
+          "meanDistanceKm": 3.5,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 247,
+          "timeToSufficientResponsesSeconds": 247,
+          "fulfilled": true,
+          "meanDistanceKm": 3.5,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 453,
+          "timeToSufficientResponsesSeconds": 453,
+          "fulfilled": true,
+          "meanDistanceKm": 10.8,
+          "medianDistanceKm": 11.2,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 262,
+          "timeToSufficientResponsesSeconds": 262,
+          "fulfilled": true,
+          "meanDistanceKm": 5.7,
+          "medianDistanceKm": 6,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-41",
+      "bloodGroup": "O+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 307,
+          "timeToSufficientResponsesSeconds": 307,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 4.3,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 307,
+          "timeToSufficientResponsesSeconds": 307,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 4.3,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 216,
+          "timeToSufficientResponsesSeconds": 216,
+          "fulfilled": true,
+          "meanDistanceKm": 3.9,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 0
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 305,
+          "timeToSufficientResponsesSeconds": 305,
+          "fulfilled": true,
+          "meanDistanceKm": 3.9,
+          "medianDistanceKm": 4.7,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-42",
+      "bloodGroup": "A-",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 598,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 598,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 636,
+          "fulfilled": true,
+          "meanDistanceKm": 9.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 598,
+          "fulfilled": true,
+          "meanDistanceKm": 7.8,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-43",
+      "bloodGroup": "A-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 420,
+          "timeToSufficientResponsesSeconds": 522,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 420,
+          "timeToSufficientResponsesSeconds": 522,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 420,
+          "timeToSufficientResponsesSeconds": 574,
+          "fulfilled": true,
+          "meanDistanceKm": 9.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 420,
+          "timeToSufficientResponsesSeconds": 522,
+          "fulfilled": true,
+          "meanDistanceKm": 8.2,
+          "medianDistanceKm": 8.9,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-44",
+      "bloodGroup": "AB+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 453,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 453,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 483,
+          "timeToSufficientResponsesSeconds": 552,
+          "fulfilled": true,
+          "meanDistanceKm": 10.1,
+          "medianDistanceKm": 11,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 170,
+          "timeToSufficientResponsesSeconds": 453,
+          "fulfilled": true,
+          "meanDistanceKm": 3.8,
+          "medianDistanceKm": 5.2,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-45",
+      "bloodGroup": "A-",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 424,
+          "timeToSufficientResponsesSeconds": 569,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 6.9,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 489,
+          "timeToSufficientResponsesSeconds": 569,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 6.9,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 569,
+          "timeToSufficientResponsesSeconds": 569,
+          "fulfilled": true,
+          "meanDistanceKm": 10,
+          "medianDistanceKm": 9.8,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 489,
+          "timeToSufficientResponsesSeconds": 569,
+          "fulfilled": true,
+          "meanDistanceKm": 7.3,
+          "medianDistanceKm": 6.9,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-46",
+      "bloodGroup": "AB+",
+      "urgency": "standard",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 492,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.5,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 492,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.5,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 366,
+          "timeToSufficientResponsesSeconds": 366,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.5,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 414,
+          "timeToSufficientResponsesSeconds": 492,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 8.5,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-47",
+      "bloodGroup": "A+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 186,
+          "timeToSufficientResponsesSeconds": 186,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 186,
+          "timeToSufficientResponsesSeconds": 186,
+          "fulfilled": true,
+          "meanDistanceKm": 2.2,
+          "medianDistanceKm": 2.4,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 224,
+          "timeToSufficientResponsesSeconds": 224,
+          "fulfilled": true,
+          "meanDistanceKm": 4.5,
+          "medianDistanceKm": 3.9,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 5,
+          "responseRate": 40,
+          "timeToFirstPositiveSeconds": 302,
+          "timeToSufficientResponsesSeconds": 342,
+          "fulfilled": true,
+          "meanDistanceKm": 3.1,
+          "medianDistanceKm": 3.1,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-48",
+      "bloodGroup": "A+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 2,
+          "responseRate": 100,
+          "timeToFirstPositiveSeconds": 192,
+          "timeToSufficientResponsesSeconds": 330,
+          "fulfilled": true,
+          "meanDistanceKm": 2.3,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 192,
+          "timeToSufficientResponsesSeconds": 370,
+          "fulfilled": true,
+          "meanDistanceKm": 2.8,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 192,
+          "timeToSufficientResponsesSeconds": 350,
+          "fulfilled": true,
+          "meanDistanceKm": 5.3,
+          "medianDistanceKm": 7.4,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 192,
+          "timeToSufficientResponsesSeconds": 370,
+          "fulfilled": true,
+          "meanDistanceKm": 2.8,
+          "medianDistanceKm": 3.2,
+          "radiusExpansions": 0
+        }
+      }
+    },
+    {
+      "requestId": "req-49",
+      "bloodGroup": "O+",
+      "urgency": "critical",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 449,
+          "timeToSufficientResponsesSeconds": 611,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "geo_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 518,
+          "timeToSufficientResponsesSeconds": 611,
+          "fulfilled": true,
+          "meanDistanceKm": 6.8,
+          "medianDistanceKm": 7.6,
+          "radiusExpansions": 1
+        },
+        "ml_only": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 607,
+          "timeToSufficientResponsesSeconds": 807,
+          "fulfilled": true,
+          "meanDistanceKm": 8.6,
+          "medianDistanceKm": 10,
+          "radiusExpansions": 2
+        },
+        "hybrid": {
+          "candidatesContacted": 4,
+          "responseRate": 50,
+          "timeToFirstPositiveSeconds": 592,
+          "timeToSufficientResponsesSeconds": 705,
+          "fulfilled": true,
+          "meanDistanceKm": 7.9,
+          "medianDistanceKm": 9.3,
+          "radiusExpansions": 1
+        }
+      }
+    },
+    {
+      "requestId": "req-50",
+      "bloodGroup": "A+",
+      "urgency": "urgent",
+      "resultsByStrategy": {
+        "baseline": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 273,
+          "timeToSufficientResponsesSeconds": 273,
+          "fulfilled": true,
+          "meanDistanceKm": 2.3,
+          "medianDistanceKm": 2.1,
+          "radiusExpansions": 0
+        },
+        "geo_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 273,
+          "timeToSufficientResponsesSeconds": 273,
+          "fulfilled": true,
+          "meanDistanceKm": 2.3,
+          "medianDistanceKm": 2.1,
+          "radiusExpansions": 0
+        },
+        "ml_only": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 449,
+          "timeToSufficientResponsesSeconds": 492,
+          "fulfilled": true,
+          "meanDistanceKm": 5.4,
+          "medianDistanceKm": 5.4,
+          "radiusExpansions": 1
+        },
+        "hybrid": {
+          "candidatesContacted": 3,
+          "responseRate": 66.66666666666666,
+          "timeToFirstPositiveSeconds": 287,
+          "timeToSufficientResponsesSeconds": 287,
+          "fulfilled": true,
+          "meanDistanceKm": 2.9,
+          "medianDistanceKm": 2.1,
+          "radiusExpansions": 1
+        }
+      }
+    }
+  ]
+}

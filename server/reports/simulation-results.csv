@@ -1,0 +1,5 @@
+Strategy,Candidates_Mean,Candidates_CI_Lower,Candidates_CI_Upper,Response_Rate_Mean,Response_Rate_CI_Lower,Response_Rate_CI_Upper,Time_To_Suff_Mins_Mean,Time_To_Suff_Mins_CI_Lower,Time_To_Suff_Mins_CI_Upper,Fulfilment_Rate_Mean,Fulfilment_Rate_CI_Lower,Fulfilment_Rate_CI_Upper,Mean_Distance_Km
+baseline,3.5,3.02,4.08,68.671,62.171,75.405,6.901,6.222,7.556,100,100,100,5.32
+geo_only,3.54,3.06,4.1,67.671,60.6,74.538,6.967,6.291,7.632,100,100,100,5.334
+ml_only,3.48,3.02,3.98,67.871,61.433,74.419,8.388,7.513,9.259,100,100,100,7.722
+hybrid,3.52,3.04,4.06,67.767,60.867,74.333,7.19,6.47,7.855,100,100,100,5.706

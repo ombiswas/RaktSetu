@@ -45,6 +45,16 @@ import {
   ForecastingController,
 } from './modules/forecasting/forecasting.controller.js';
 import {
+  MongoExperimentRepository,
+  type ExperimentRepositoryPort,
+} from './modules/experiments/experiment.repository.js';
+import {
+  ExperimentService,
+} from './modules/experiments/experiment.service.js';
+import {
+  ExperimentController,
+} from './modules/experiments/experiment.controller.js';
+import {
   HttpDemandForecaster,
 } from './modules/forecasting/http-demand-forecaster.js';
 import type {
@@ -152,6 +162,9 @@ export interface AppDependencies {
   forecastingRepository: ForecastingRepository;
   forecastingService: ForecastingService;
   forecastingController: ForecastingController;
+  experimentRepository: ExperimentRepositoryPort;
+  experimentService: ExperimentService;
+  experimentController: ExperimentController;
   demandForecaster: DemandForecasterPort;
   authenticateMiddleware: RequestHandler;
 }
@@ -337,6 +350,13 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   const forecastingController =
     overrides.forecastingController ?? new ForecastingController(forecastingService);
 
+  const experimentRepository =
+    overrides.experimentRepository ?? new MongoExperimentRepository();
+  const experimentService =
+    overrides.experimentService ?? new ExperimentService(experimentRepository);
+  const experimentController =
+    overrides.experimentController ?? new ExperimentController(experimentService);
+
   const bloodRequestController =
     overrides.bloodRequestController ??
     new BloodRequestController(bloodRequestService, matchingEngineService);
@@ -390,6 +410,9 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     forecastingRepository,
     forecastingService,
     forecastingController,
+    experimentRepository,
+    experimentService,
+    experimentController,
     demandForecaster,
     authenticateMiddleware,
   };

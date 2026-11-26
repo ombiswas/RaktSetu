@@ -18,6 +18,7 @@ import { createNotificationRouter } from './modules/notifications/notification.r
 import { createInventoryRouter } from './modules/inventory/inventory.routes.js';
 import { createAnalyticsRouter } from './modules/analytics/analytics.routes.js';
 import { createForecastingRoutes } from './modules/forecasting/forecasting.routes.js';
+import { createExperimentRoutes } from './modules/experiments/experiment.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -105,6 +106,10 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   app.use(
     '/api/forecasts',
     createForecastingRoutes(deps.forecastingController, deps.authenticateMiddleware),
+  );
+  app.use(
+    '/api/admin/experiments',
+    createExperimentRoutes(deps.experimentController, deps.authenticateMiddleware),
   );
 
   // 10. Additional custom or test routes
