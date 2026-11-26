@@ -1,0 +1,169 @@
+{
+  "model_name": "xgboost_calibrated",
+  "model_version": "1.0.0",
+  "feature_schema_version": "v1",
+  "data_seed": 42,
+  "trained_at": "2026-11-26T01:59:34.195645+00:00",
+  "temporal_split": {
+    "train_rows": 17500,
+    "val_rows": 3750,
+    "test_rows": 3750,
+    "train_period_start": "2026-01-01T00:02:16.309128+00:00",
+    "train_period_end": "2026-03-05T08:30:41.361663+00:00",
+    "test_period_start": "2026-03-18T13:30:02.375138+00:00",
+    "test_period_end": "2026-03-31T23:56:08.620865+00:00"
+  },
+  "features": {
+    "numeric": [
+      "distance_km",
+      "travel_minutes",
+      "days_since_last_donation",
+      "donations_last_12m",
+      "past_response_rate",
+      "past_notifications_7d",
+      "hour_of_day",
+      "day_of_week",
+      "units_needed",
+      "blood_group_rarity"
+    ],
+    "categorical": [
+      "urgency"
+    ],
+    "all": [
+      "distance_km",
+      "travel_minutes",
+      "days_since_last_donation",
+      "donations_last_12m",
+      "past_response_rate",
+      "past_notifications_7d",
+      "hour_of_day",
+      "day_of_week",
+      "units_needed",
+      "blood_group_rarity",
+      "urgency"
+    ]
+  },
+  "target": "responded",
+  "metrics": {
+    "precision": 0.5651,
+    "recall": 0.2454,
+    "f1": 0.3422,
+    "roc_auc": 0.6769,
+    "pr_auc": 0.5189,
+    "brier_score": 0.211,
+    "calibration_curve": {
+      "prob_true": [
+        0.0,
+        0.1523,
+        0.2433,
+        0.3622,
+        0.463,
+        0.5456,
+        0.6449,
+        1.0
+      ],
+      "prob_pred": [
+        0.095,
+        0.1569,
+        0.2545,
+        0.3519,
+        0.4457,
+        0.5435,
+        0.6294,
+        0.7104
+      ]
+    }
+  },
+  "all_model_comparison": {
+    "logistic_regression": {
+      "precision": 0.5546,
+      "recall": 0.2461,
+      "f1": 0.341,
+      "roc_auc": 0.6779,
+      "pr_auc": 0.5078,
+      "brier_score": 0.2106,
+      "calibration_curve": {
+        "prob_true": [
+          0.0259,
+          0.119,
+          0.2611,
+          0.3547,
+          0.4737,
+          0.5375,
+          0.6179,
+          1.0
+        ],
+        "prob_pred": [
+          0.066,
+          0.1588,
+          0.2525,
+          0.3525,
+          0.4473,
+          0.5432,
+          0.6331,
+          0.7072
+        ]
+      }
+    },
+    "random_forest": {
+      "precision": 0.5532,
+      "recall": 0.2329,
+      "f1": 0.3278,
+      "roc_auc": 0.6797,
+      "pr_auc": 0.5184,
+      "brier_score": 0.2106,
+      "calibration_curve": {
+        "prob_true": [
+          0.0244,
+          0.1372,
+          0.2376,
+          0.3545,
+          0.4899,
+          0.5391,
+          0.62
+        ],
+        "prob_pred": [
+          0.0869,
+          0.1563,
+          0.2533,
+          0.3517,
+          0.4466,
+          0.5419,
+          0.6261
+        ]
+      }
+    },
+    "xgboost": {
+      "precision": 0.5651,
+      "recall": 0.2454,
+      "f1": 0.3422,
+      "roc_auc": 0.6769,
+      "pr_auc": 0.5189,
+      "brier_score": 0.211,
+      "calibration_curve": {
+        "prob_true": [
+          0.0,
+          0.1523,
+          0.2433,
+          0.3622,
+          0.463,
+          0.5456,
+          0.6449,
+          1.0
+        ],
+        "prob_pred": [
+          0.095,
+          0.1569,
+          0.2545,
+          0.3519,
+          0.4457,
+          0.5435,
+          0.6294,
+          0.7104
+        ]
+      }
+    }
+  },
+  "data_type": "synthetic",
+  "calibration_method": "sigmoid_platt_prefit"
+}
