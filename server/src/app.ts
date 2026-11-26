@@ -17,6 +17,7 @@ import { createBloodRequestRouter } from './modules/blood-requests/blood-request
 import { createNotificationRouter } from './modules/notifications/notification.routes.js';
 import { createInventoryRouter } from './modules/inventory/inventory.routes.js';
 import { createAnalyticsRouter } from './modules/analytics/analytics.routes.js';
+import { createForecastingRoutes } from './modules/forecasting/forecasting.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -100,6 +101,10 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   app.use(
     '/api/analytics',
     createAnalyticsRouter(deps.analyticsController, deps.authenticateMiddleware),
+  );
+  app.use(
+    '/api/forecasts',
+    createForecastingRoutes(deps.forecastingController, deps.authenticateMiddleware),
   );
 
   // 10. Additional custom or test routes

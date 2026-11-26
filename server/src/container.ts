@@ -35,6 +35,21 @@ import {
 } from './modules/hospitals/hospital.repository.js';
 import { HospitalService } from './modules/hospitals/hospital.service.js';
 import { HospitalController } from './modules/hospitals/hospital.controller.js';
+import {
+  ForecastingRepository,
+} from './modules/forecasting/forecasting.repository.js';
+import {
+  ForecastingService,
+} from './modules/forecasting/forecasting.service.js';
+import {
+  ForecastingController,
+} from './modules/forecasting/forecasting.controller.js';
+import {
+  HttpDemandForecaster,
+} from './modules/forecasting/http-demand-forecaster.js';
+import type {
+  DemandForecasterPort,
+} from './modules/forecasting/forecaster.port.js';
 import { createAuthenticateMiddleware } from './common/middleware/auth.middleware.js';
 import type { RequestHandler } from 'express';
 import type { EventBusPort } from './common/ports/event-bus.port.js';
@@ -134,6 +149,10 @@ export interface AppDependencies {
   analyticsRepository: AnalyticsRepositoryPort;
   analyticsService: AnalyticsService;
   analyticsController: AnalyticsController;
+  forecastingRepository: ForecastingRepository;
+  forecastingService: ForecastingService;
+  forecastingController: ForecastingController;
+  demandForecaster: DemandForecasterPort;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -305,6 +324,19 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   const analyticsController =
     overrides.analyticsController ?? new AnalyticsController(analyticsService);
 
+  const forecastingRepository = overrides.forecastingRepository ?? new ForecastingRepository();
+  const demandForecaster: DemandForecasterPort =
+    overrides.demandForecaster ??
+    new HttpDemandForecaster({
+      baseUrl: env.ML_SERVICE_URL || 'http://localhost:7860',
+      internalKey: env.ML_SERVICE_API_KEY || 'raktsetu-dev-internal-key-secure',
+    });
+  const forecastingService =
+    overrides.forecastingService ??
+    new ForecastingService(forecastingRepository, demandForecaster);
+  const forecastingController =
+    overrides.forecastingController ?? new ForecastingController(forecastingService);
+
   const bloodRequestController =
     overrides.bloodRequestController ??
     new BloodRequestController(bloodRequestService, matchingEngineService);
@@ -355,6 +387,10 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     analyticsRepository,
     analyticsService,
     analyticsController,
+    forecastingRepository,
+    forecastingService,
+    forecastingController,
+    demandForecaster,
     authenticateMiddleware,
   };
 }
