@@ -16,6 +16,52 @@ services:
       retries: 5
       start_period: 5s
 
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: raktsetu-ml-service
+    restart: unless-stopped
+    ports:
+      - "7860:7860"
+    environment:
+      - PORT=7860
+      - INTERNAL_API_KEY=raktsetu-dev-internal-key-secure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: raktsetu-server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/raktsetu
+      - CORS_ORIGIN=http://localhost:5173
+      - ML_SERVICE_URL=http://ml-service:7860
+      - ML_SERVICE_API_KEY=raktsetu-dev-internal-key-secure
+      - JWT_SECRET=dev-jwt-secret-with-minimum-length-for-raktsetu
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
 volumes:
   mongo_data:
     driver: local
