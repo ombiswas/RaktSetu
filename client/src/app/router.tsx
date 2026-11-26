@@ -21,6 +21,7 @@ import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisation
 import { InventoryScreen } from '../features/inventory/InventoryScreen';
 import { AnalyticsDashboard } from '../features/analytics/AnalyticsDashboard';
 import { PlanningPage } from '../features/forecasting/PlanningPage';
+import { SimulationResultsPage } from '../features/experiments/SimulationResultsPage';
 
 export const router = createBrowserRouter([
   // Public Routes
@@ -130,6 +131,10 @@ export const router = createBrowserRouter([
         element: <PlanningPage />,
       },
       {
+        path: 'experiments',
+        element: <SimulationResultsPage />,
+      },
+      {
         path: 'analytics',
         element: <AnalyticsDashboard />,
       },
@@ -160,6 +165,10 @@ export const router = createBrowserRouter([
       {
         path: 'planning',
         element: <PlanningPage />,
+      },
+      {
+        path: 'experiments',
+        element: <SimulationResultsPage />,
       },
     ],
   },

@@ -103,6 +103,12 @@ export const DashboardLayout: React.FC = () => {
                 >
                   Demand Planning
                 </Link>
+                <Link
+                  to="/admin/experiments"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Simulation Evaluation
+                </Link>
               </nav>
             )}
 
