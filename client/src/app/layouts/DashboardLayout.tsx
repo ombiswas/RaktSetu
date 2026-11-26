@@ -57,10 +57,39 @@ export const DashboardLayout: React.FC = () => {
                   Requisitions
                 </Link>
                 <Link
+                  to="/hospital/inventory"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Inventory
+                </Link>
+                <Link
+                  to="/hospital/analytics"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Analytics
+                </Link>
+                <Link
                   to="/hospital/requests/new"
                   className="px-2.5 py-1 rounded-sm text-crimson hover:bg-crimson/10 transition-colors"
                 >
                   + New Requisition
+                </Link>
+              </nav>
+            )}
+
+            {user && user.role === 'admin' && (
+              <nav className="hidden md:flex items-center gap-1 pl-4 ml-2 border-l border-hairline font-mono text-xs">
+                <Link
+                  to="/admin"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Verification Queue
+                </Link>
+                <Link
+                  to="/admin/analytics"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  System Analytics
                 </Link>
               </nav>
             )}

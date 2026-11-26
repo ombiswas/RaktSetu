@@ -18,6 +18,8 @@ import { RequestDetailPage } from '../features/requests/RequestDetailPage';
 import { HospitalLiveStatusPage } from '../features/requests/HospitalLiveStatusPage';
 import { DonorInboxPage } from '../features/notifications/DonorInboxPage';
 import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisationsQueue';
+import { InventoryScreen } from '../features/inventory/InventoryScreen';
+import { AnalyticsDashboard } from '../features/analytics/AnalyticsDashboard';
 
 export const router = createBrowserRouter([
   // Public Routes
@@ -118,6 +120,14 @@ export const router = createBrowserRouter([
         path: 'requests/:id/live',
         element: <HospitalLiveStatusPage />,
       },
+      {
+        path: 'inventory',
+        element: <InventoryScreen />,
+      },
+      {
+        path: 'analytics',
+        element: <AnalyticsDashboard />,
+      },
     ],
   },
 
@@ -137,6 +147,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <PendingOrganisationsQueue />,
+      },
+      {
+        path: 'analytics',
+        element: <AnalyticsDashboard />,
       },
     ],
   },
