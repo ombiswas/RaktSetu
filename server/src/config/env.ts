@@ -24,6 +24,9 @@ export const envSchema = z.object({
   ORS_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default('noreply@raktsetu.org'),
   APP_URL: z.string().default('http://localhost:5173'),
+  VAPID_PUBLIC_KEY: z.string().optional(),
+  VAPID_PRIVATE_KEY: z.string().optional(),
+  VAPID_SUBJECT: z.string().default('mailto:admin@raktsetu.org'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

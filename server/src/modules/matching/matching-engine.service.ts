@@ -96,6 +96,12 @@ export class MatchingEngineService {
     });
   }
 
+  async runForRequest(requestId: string): Promise<IMatchRun | null> {
+    const request = await this.bloodRequestRepository.findById(requestId);
+    if (!request) return null;
+    return this.executeMatching(request);
+  }
+
   async executeMatching(
     request: IBloodRequest,
     options?: MatchingExecutionOptions,

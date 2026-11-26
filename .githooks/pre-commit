@@ -2,7 +2,7 @@
 
 # Ensure node/npm is in PATH on Windows if running in minimal git sh
 if ! command -v npm >/dev/null 2>&1; then
-  export PATH="$APPDATA/fnm/current:$APPDATA/fnm/node-versions/v22.13.1/installation:$PATH"
+  export PATH="/c/Users/ombiswas/AppData/Roaming/fnm/current:/c/Users/ombiswas/AppData/Roaming/fnm/node-versions/v22.13.1/installation:$APPDATA/fnm/current:$APPDATA/fnm/node-versions/v22.13.1/installation:$PATH"
 fi
 
 # Detect staged files across the repository

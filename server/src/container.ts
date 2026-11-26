@@ -61,6 +61,16 @@ import {
   type RankingStrategy,
 } from './modules/matching/domain/ranking.js';
 import { MatchingEngineService } from './modules/matching/matching-engine.service.js';
+import type { RequestCreatedEvent } from './modules/blood-requests/domain/events.js';
+import { NotificationRepository } from './modules/notifications/notification.repository.js';
+import { PushSubscriptionRepository } from './modules/notifications/push-subscription.repository.js';
+import { InAppChannel } from './modules/notifications/adapters/in-app.channel.js';
+import { EmailChannel } from './modules/notifications/adapters/email.channel.js';
+import { WebPushChannel } from './modules/notifications/adapters/web-push.channel.js';
+import { NotificationWorkflowService } from './modules/notifications/notification-workflow.service.js';
+import { NotificationWorkflowScheduler } from './modules/notifications/notification-workflow.scheduler.js';
+import { NotificationController } from './modules/notifications/notification.controller.js';
+import { UserModel } from './modules/users/user.model.js';
 
 export interface AppDependencies {
   env: EnvConfig;
@@ -92,6 +102,11 @@ export interface AppDependencies {
   routingProvider: RoutingProviderPort;
   rankingStrategy: RankingStrategy;
   matchingEngineService: MatchingEngineService;
+  notificationRepository: NotificationRepository;
+  pushSubscriptionRepository: PushSubscriptionRepository;
+  notificationWorkflowService: NotificationWorkflowService;
+  notificationWorkflowScheduler: NotificationWorkflowScheduler;
+  notificationController: NotificationController;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -176,6 +191,53 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   // Setup event listeners for matching
   matchingEngineService.setupEventListeners();
 
+  const notificationRepository =
+    overrides.notificationRepository ?? new NotificationRepository();
+  const pushSubscriptionRepository =
+    overrides.pushSubscriptionRepository ?? new PushSubscriptionRepository();
+
+  const inAppChannel = new InAppChannel(logger);
+  const emailChannel = new EmailChannel(emailSender, UserModel, logger);
+  const webPushChannel = new WebPushChannel(
+    pushSubscriptionRepository,
+    {
+      publicKey: env.VAPID_PUBLIC_KEY,
+      privateKey: env.VAPID_PRIVATE_KEY,
+      subject: env.VAPID_SUBJECT,
+    },
+    logger,
+  );
+
+  const notificationWorkflowService =
+    overrides.notificationWorkflowService ??
+    new NotificationWorkflowService(
+      notificationRepository,
+      pushSubscriptionRepository,
+      [inAppChannel, emailChannel, webPushChannel],
+      matchingEngineService,
+      donorRepository,
+      hospitalRepository,
+      auditService,
+      logger,
+    );
+
+  const notificationWorkflowScheduler =
+    overrides.notificationWorkflowScheduler ??
+    new NotificationWorkflowScheduler(notificationWorkflowService, logger);
+
+  // Automatically trigger batch notifications when a new blood request is created
+  eventBus.subscribe<RequestCreatedEvent>('RequestCreated', async (event) => {
+    try {
+      await notificationWorkflowService.sendTopKBatch(event.requestId);
+    } catch (err) {
+      logger.error({ err, requestId: event.requestId }, 'Failed to trigger batch notification for request');
+    }
+  });
+
+  const notificationController =
+    overrides.notificationController ??
+    new NotificationController(notificationWorkflowService);
+
   const bloodRequestController =
     overrides.bloodRequestController ??
     new BloodRequestController(bloodRequestService, matchingEngineService);
@@ -213,6 +275,11 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     routingProvider,
     rankingStrategy,
     matchingEngineService,
+    notificationRepository,
+    pushSubscriptionRepository,
+    notificationWorkflowService,
+    notificationWorkflowScheduler,
+    notificationController,
     authenticateMiddleware,
   };
 }

@@ -3,6 +3,24 @@ import type { BloodGroup } from '../matching/domain/bloodGroups.js';
 import type { BloodComponent, RequestUrgency } from './domain/events.js';
 import type { RequestStatus } from './domain/requestStateMachine.js';
 
+export interface IRevealedContact {
+  donorId: Types.ObjectId;
+  fullName: string;
+  phone: string;
+  bloodGroup: string;
+  acceptedAt: Date;
+}
+
+export interface IRequestWorkflow {
+  batchNo: number;
+  nextActionAt?: Date | null;
+  lockedUntil?: Date | null;
+  lockedBy?: string | null;
+  waitWindowSeconds: number;
+  currentRadiusKm: number;
+  notifiedDonorIds: Types.ObjectId[];
+}
+
 export interface IBloodRequest extends Document {
   _id: Types.ObjectId;
   hospitalId: Types.ObjectId;
@@ -18,6 +36,8 @@ export interface IBloodRequest extends Document {
   status: RequestStatus;
   unitsConfirmed: number;
   idempotencyKey: string;
+  workflow?: IRequestWorkflow;
+  revealedContacts?: IRevealedContact[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -89,6 +109,24 @@ const bloodRequestSchema = new Schema<IBloodRequest>(
       type: String,
       required: true,
     },
+    workflow: {
+      batchNo: { type: Number, default: 0 },
+      nextActionAt: { type: Date, default: null },
+      lockedUntil: { type: Date, default: null },
+      lockedBy: { type: String, default: null },
+      waitWindowSeconds: { type: Number, default: 600 }, // 10 minutes default
+      currentRadiusKm: { type: Number, default: 5 },
+      notifiedDonorIds: [{ type: Schema.Types.ObjectId, ref: 'Donor' }],
+    },
+    revealedContacts: [
+      {
+        donorId: { type: Schema.Types.ObjectId, ref: 'Donor', required: true },
+        fullName: { type: String, required: true },
+        phone: { type: String, required: true },
+        bloodGroup: { type: String, required: true },
+        acceptedAt: { type: Date, default: Date.now },
+      },
+    ],
   },
   {
     timestamps: true,

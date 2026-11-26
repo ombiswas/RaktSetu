@@ -21,6 +21,9 @@ async function startServer(): Promise<void> {
 
     const app = createApp(container);
 
+    // Start background notification workflow scheduler
+    container.notificationWorkflowScheduler.start();
+
     const server = app.listen(env.PORT, () => {
       logger.info({ port: env.PORT, env: env.NODE_ENV }, 'RaktSetu Server running');
     });
@@ -28,6 +31,8 @@ async function startServer(): Promise<void> {
     // Graceful Shutdown
     const shutdown = async (signal: string): Promise<void> => {
       logger.info({ signal }, 'Received shutdown signal, terminating server gracefully...');
+
+      container.notificationWorkflowScheduler.stop();
 
       server.close(async () => {
         logger.info('HTTP server closed.');
