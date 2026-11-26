@@ -97,3 +97,68 @@ class ModelsResponse(BaseModel):
     """Active and available models response."""
 
     models: list[ModelMetadata]
+
+
+class DailyDemandPoint(BaseModel):
+    """Historical daily demand point."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    date: str = Field(..., description="Date string YYYY-MM-DD")
+    demand: float = Field(..., ge=0.0, description="Demand units count")
+
+
+class ForecastHorizonPoint(BaseModel):
+    """Single date point prediction in the forecasted horizon."""
+
+    date: str = Field(..., description="Target forecast date YYYY-MM-DD")
+    predicted_demand: float = Field(..., ge=0.0, description="Projected demand units")
+    lower_bound: float | None = Field(
+        default=None, ge=0.0, description="Lower prediction interval (95%)"
+    )
+    upper_bound: float | None = Field(
+        default=None, ge=0.0, description="Upper prediction interval (95%)"
+    )
+
+
+class ForecastMetrics(BaseModel):
+    """Rolling-origin evaluation metrics."""
+
+    mae: float = Field(..., description="Mean Absolute Error")
+    rmse: float = Field(..., description="Root Mean Squared Error")
+    mape: float | None = Field(
+        default=None, description="Mean Absolute Percentage Error (null if demand near zero)"
+    )
+
+
+class GroupForecastResult(BaseModel):
+    """Forecast result for a specific blood group."""
+
+    blood_group: str = Field(..., description="Blood group code (e.g. O+, A-)")
+    model_name: str = Field(
+        ..., description="Name of the algorithm used (e.g. xgboost, sarima, seasonal-naive)"
+    )
+    metrics: ForecastMetrics
+    forecast: list[ForecastHorizonPoint]
+
+
+class ForecastRequest(BaseModel):
+    """Demand forecasting request payload."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    horizon_days: int = Field(default=7, ge=1, le=30, description="Forecast horizon in days")
+    model_preference: Literal["xgboost", "sarima", "seasonal-naive", "auto"] = Field(
+        default="auto", description="Preferred forecasting model"
+    )
+    history: dict[str, list[DailyDemandPoint]] = Field(
+        ..., description="Historical demand series keyed by blood group"
+    )
+
+
+class ForecastResponse(BaseModel):
+    """Forecast response containing results per blood group."""
+
+    model_version: str = Field(default="forecasting-v1")
+    generated_at: str
+    results: list[GroupForecastResult]
