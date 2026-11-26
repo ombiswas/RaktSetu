@@ -44,6 +44,7 @@ venv.bak/
 *.egg-info/
 .installed.cfg
 *.egg
+ml-service/training/data/*.csv
 
 # Operating System files
 .DS_Store
