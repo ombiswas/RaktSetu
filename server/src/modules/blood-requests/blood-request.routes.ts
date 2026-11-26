@@ -1,5 +1,6 @@
 import { Router, type RequestHandler } from 'express';
 import { z } from 'zod';
+import { rateLimit } from 'express-rate-limit';
 import type { BloodRequestController } from './blood-request.controller.js';
 import { requireRole, requireActive } from '../../common/middleware/auth.middleware.js';
 import { validate } from '../../common/middleware/validate.middleware.js';
@@ -55,12 +56,32 @@ export function createBloodRequestRouter(
 ): Router {
   const router = Router();
 
+  // Rate limiter for resource-intensive matching operations
+  const requestCreationLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000, // 10 minutes
+    max: 20, // 20 requests per 10 minutes
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      error: {
+        code: 'TOO_MANY_REQUESTS',
+        message: 'Too many blood requests created in a short period, please try again later.',
+        requestId: 'unknown',
+      },
+    },
+  });
+
   // All endpoints require authentication, hospital role, and active status
   router.use(authenticateMiddleware);
   router.use(requireRole('hospital'));
   router.use(requireActive);
 
-  router.post('/', validate(createBloodRequestSchema), controller.createRequest);
+  router.post(
+    '/',
+    requestCreationLimiter,
+    validate(createBloodRequestSchema),
+    controller.createRequest,
+  );
   router.get('/', validate(listBloodRequestsSchema), controller.listRequests);
   router.get('/:id', validate(requestIdParamSchema), controller.getRequestById);
   router.get('/:id/match-runs', validate(requestIdParamSchema), controller.getMatchRuns);
