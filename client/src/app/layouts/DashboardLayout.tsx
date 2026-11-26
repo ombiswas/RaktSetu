@@ -149,6 +149,37 @@ export const DashboardLayout: React.FC = () => {
         </div>
       </header>
 
+      {/* Mobile Subnav for 360px+ viewport */}
+      {user && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="md:hidden border-b border-hairline bg-canvas-soft px-3 py-2 flex items-center gap-1.5 overflow-x-auto text-xs font-mono whitespace-nowrap"
+        >
+          {user.role === 'hospital' || user.role === 'bloodbank' ? (
+            <>
+              <Link to="/hospital" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Profile</Link>
+              <Link to="/hospital/requests" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Requests</Link>
+              <Link to="/hospital/requests/new" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-accent-sunset">+ New</Link>
+              <Link to="/hospital/inventory" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Inventory</Link>
+              <Link to="/hospital/planning" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Planning</Link>
+              <Link to="/hospital/analytics" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Analytics</Link>
+            </>
+          ) : user.role === 'donor' ? (
+            <>
+              <Link to="/donor" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Profile</Link>
+              <Link to="/donor/inbox" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-accent-sunset">Inbox</Link>
+            </>
+          ) : user.role === 'admin' ? (
+            <>
+              <Link to="/admin" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Queue</Link>
+              <Link to="/admin/analytics" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Analytics</Link>
+              <Link to="/admin/planning" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Planning</Link>
+              <Link to="/admin/experiments" className="px-2.5 py-1 rounded-pill bg-canvas border border-hairline text-ink">Simulations</Link>
+            </>
+          ) : null}
+        </nav>
+      )}
+
       {/* Main Content Area */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
         <Outlet />
