@@ -78,6 +78,18 @@ import { NotificationWorkflowService } from './modules/notifications/notificatio
 import { NotificationWorkflowScheduler } from './modules/notifications/notification-workflow.scheduler.js';
 import { NotificationController } from './modules/notifications/notification.controller.js';
 import { UserModel } from './modules/users/user.model.js';
+import {
+  MongoInventoryRepository,
+  type InventoryRepositoryPort,
+} from './modules/inventory/inventory.repository.js';
+import { InventoryService } from './modules/inventory/inventory.service.js';
+import { InventoryController } from './modules/inventory/inventory.controller.js';
+import {
+  MongoAnalyticsRepository,
+  type AnalyticsRepositoryPort,
+} from './modules/analytics/analytics.repository.js';
+import { AnalyticsService } from './modules/analytics/analytics.service.js';
+import { AnalyticsController } from './modules/analytics/analytics.controller.js';
 
 export interface AppDependencies {
   env: EnvConfig;
@@ -116,6 +128,12 @@ export interface AppDependencies {
   notificationWorkflowService: NotificationWorkflowService;
   notificationWorkflowScheduler: NotificationWorkflowScheduler;
   notificationController: NotificationController;
+  inventoryRepository: InventoryRepositoryPort;
+  inventoryService: InventoryService;
+  inventoryController: InventoryController;
+  analyticsRepository: AnalyticsRepositoryPort;
+  analyticsService: AnalyticsService;
+  analyticsController: AnalyticsController;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -272,6 +290,21 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     overrides.notificationController ??
     new NotificationController(notificationWorkflowService);
 
+  const inventoryRepository =
+    overrides.inventoryRepository ?? new MongoInventoryRepository();
+  const inventoryService =
+    overrides.inventoryService ?? new InventoryService(inventoryRepository);
+  const inventoryController =
+    overrides.inventoryController ??
+    new InventoryController(inventoryService, hospitalRepository);
+
+  const analyticsRepository =
+    overrides.analyticsRepository ?? new MongoAnalyticsRepository();
+  const analyticsService =
+    overrides.analyticsService ?? new AnalyticsService(analyticsRepository);
+  const analyticsController =
+    overrides.analyticsController ?? new AnalyticsController(analyticsService);
+
   const bloodRequestController =
     overrides.bloodRequestController ??
     new BloodRequestController(bloodRequestService, matchingEngineService);
@@ -316,6 +349,12 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     notificationWorkflowService,
     notificationWorkflowScheduler,
     notificationController,
+    inventoryRepository,
+    inventoryService,
+    inventoryController,
+    analyticsRepository,
+    analyticsService,
+    analyticsController,
     authenticateMiddleware,
   };
 }

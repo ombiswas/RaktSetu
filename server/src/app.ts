@@ -15,6 +15,8 @@ import { createDonorRouter } from './modules/donors/donor.routes.js';
 import { createHospitalRouter } from './modules/hospitals/hospital.routes.js';
 import { createBloodRequestRouter } from './modules/blood-requests/blood-request.routes.js';
 import { createNotificationRouter } from './modules/notifications/notification.routes.js';
+import { createInventoryRouter } from './modules/inventory/inventory.routes.js';
+import { createAnalyticsRouter } from './modules/analytics/analytics.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -90,6 +92,14 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   app.use(
     '/api',
     createNotificationRouter(deps.notificationController, deps.authenticateMiddleware),
+  );
+  app.use(
+    '/api/inventory',
+    createInventoryRouter(deps.inventoryController, deps.authenticateMiddleware),
+  );
+  app.use(
+    '/api/analytics',
+    createAnalyticsRouter(deps.analyticsController, deps.authenticateMiddleware),
   );
 
   // 10. Additional custom or test routes
