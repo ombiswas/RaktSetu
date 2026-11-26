@@ -322,9 +322,9 @@ describe('Matching Engine (Adaptive Radius, Ranking, and Second-Guard Eligibilit
     // -------------------------------------------------------------
     // Test C: RequestCreated Event -> Status Move to 'matching'
     // -------------------------------------------------------------
-    // Verify the request moved to 'matching'
+    // Verify the request moved to 'matching' (or progressed to 'notifying' if auto-dispatch ran)
     const updatedRequest = await container.bloodRequestRepository.findById(requestId);
-    expect(updatedRequest!.status).toBe('matching');
+    expect(['matching', 'notifying']).toContain(updatedRequest!.status);
 
     // -------------------------------------------------------------
     // Test D: GET /requests/:id/match-runs Endpoint & Privacy Anonymity
