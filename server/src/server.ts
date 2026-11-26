@@ -3,6 +3,7 @@ import { validateEnv } from './config/env.js';
 import { createLogger } from './common/logger/logger.js';
 import { createContainer } from './container.js';
 import { createApp } from './app.js';
+import { ensureDatabaseIndexes } from './db/ensure-indexes.js';
 
 const env = validateEnv();
 const logger = createLogger(env.LOG_LEVEL);
@@ -12,6 +13,11 @@ async function startServer(): Promise<void> {
     logger.info('Connecting to MongoDB...');
     await mongoose.connect(env.MONGO_URI);
     logger.info('Connected to MongoDB.');
+
+    // Ensure database indexes on boot (safe to repeat)
+    logger.info('Ensuring database indexes...');
+    await ensureDatabaseIndexes(logger);
+    logger.info('Database indexes synchronized.');
 
     const container = createContainer({
       env,
