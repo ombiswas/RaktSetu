@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+import * as Sentry from '@sentry/node';
 import { AppError } from '../errors/app-error.js';
 import type { Logger } from '../logger/logger.js';
 
@@ -27,6 +28,7 @@ export function createErrorMiddleware(logger: Logger) {
 
       if (err.statusCode >= 500) {
         logger.error({ err, requestId }, err.message);
+        Sentry.captureException(err, { extra: { requestId, statusCode: err.statusCode } });
       } else {
         logger.warn(
           { code: err.code, message: err.message, requestId },
@@ -40,6 +42,7 @@ export function createErrorMiddleware(logger: Logger) {
 
     // Unexpected internal server error
     logger.error({ err, requestId }, 'Unhandled internal server error');
+    Sentry.captureException(err, { extra: { requestId } });
 
     const response: ErrorResponse = {
       error: {

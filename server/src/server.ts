@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import * as Sentry from '@sentry/node';
 import { validateEnv } from './config/env.js';
 import { createLogger } from './common/logger/logger.js';
 import { createContainer } from './container.js';
@@ -7,6 +8,15 @@ import { ensureDatabaseIndexes } from './db/ensure-indexes.js';
 
 const env = validateEnv();
 const logger = createLogger(env.LOG_LEVEL);
+
+if (env.SENTRY_DSN) {
+  Sentry.init({
+    dsn: env.SENTRY_DSN,
+    environment: env.NODE_ENV,
+    tracesSampleRate: env.NODE_ENV === 'production' ? 0.2 : 1.0,
+  });
+  logger.info('Sentry error and performance monitoring initialized');
+}
 
 async function startServer(): Promise<void> {
   try {

@@ -32,6 +32,7 @@ export const envSchema = z.object({
   MATCHING_STRATEGY: z
     .enum(['hybrid', 'geo_only', 'ml_only', 'proximity_baseline'])
     .default('hybrid'),
+  SENTRY_DSN: z.string().optional(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
