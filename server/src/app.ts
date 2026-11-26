@@ -19,6 +19,7 @@ import { createInventoryRouter } from './modules/inventory/inventory.routes.js';
 import { createAnalyticsRouter } from './modules/analytics/analytics.routes.js';
 import { createForecastingRoutes } from './modules/forecasting/forecasting.routes.js';
 import { createExperimentRoutes } from './modules/experiments/experiment.routes.js';
+import { openApiDocument } from './docs/openapi.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -74,6 +75,41 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
       mongo: 'connected',
     });
   });
+
+  // 8b. Interactive API Documentation (served in non-production)
+  if (deps.env.NODE_ENV !== 'production') {
+    app.get('/docs/openapi.json', (_req: Request, res: Response) => {
+      res.setHeader('Content-Type', 'application/json');
+      res.status(200).json(openApiDocument);
+    });
+
+    app.get('/docs', (_req: Request, res: Response) => {
+      res.setHeader('Content-Type', 'text/html');
+      res.status(200).send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RaktSetu API Documentation</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui.css" />
+  <style>body { margin: 0; background: #fafafa; font-family: sans-serif; }</style>
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: '/docs/openapi.json',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [SwaggerUIBundle.presets.apis],
+      layout: "BaseLayout"
+    });
+  </script>
+</body>
+</html>`);
+    });
+  }
 
   // 9. API Modules
   app.use('/api/auth', createAuthRouter(deps.authController, deps.authenticateMiddleware));

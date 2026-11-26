@@ -88,4 +88,22 @@ describe('Health and Readiness Endpoints', () => {
       mongo: 'disconnected',
     });
   });
+
+  it('GET /docs and /docs/openapi.json return 200 in non-production', async () => {
+    const container = createContainer({
+      env: testEnv,
+      logger,
+      mongoConnection: mongoose.connection,
+    });
+    const app = createApp(container);
+
+    const openApiRes = await request(app).get('/docs/openapi.json');
+    expect(openApiRes.status).toBe(200);
+    expect(openApiRes.body).toHaveProperty('openapi', '3.1.0');
+    expect(openApiRes.body.info).toHaveProperty('title');
+
+    const htmlRes = await request(app).get('/docs');
+    expect(htmlRes.status).toBe(200);
+    expect(htmlRes.text).toContain('SwaggerUIBundle');
+  });
 });
