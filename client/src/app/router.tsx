@@ -12,6 +12,9 @@ import { ForgotPasswordForm } from '../features/auth/ForgotPasswordForm';
 import { ResetPasswordForm } from '../features/auth/ResetPasswordForm';
 import { DonorDashboard } from '../features/donor/DonorDashboard';
 import { HospitalProfileScreen } from '../features/hospital/HospitalProfileScreen';
+import { RequestListPage } from '../features/requests/RequestListPage';
+import { CreateRequestForm } from '../features/requests/CreateRequestForm';
+import { RequestDetailPage } from '../features/requests/RequestDetailPage';
 import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisationsQueue';
 
 export const router = createBrowserRouter([
@@ -92,6 +95,18 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <HospitalProfileScreen />,
+      },
+      {
+        path: 'requests',
+        element: <RequestListPage />,
+      },
+      {
+        path: 'requests/new',
+        element: <CreateRequestForm />,
+      },
+      {
+        path: 'requests/:id',
+        element: <RequestDetailPage />,
       },
     ],
   },

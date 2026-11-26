@@ -41,6 +41,29 @@ export const DashboardLayout: React.FC = () => {
             {user && (
               <Badge variant={getRoleBadgeVariant(user.role)}>{user.role.toUpperCase()}</Badge>
             )}
+
+            {user && (user.role === 'hospital' || user.role === 'bloodbank') && (
+              <nav className="hidden md:flex items-center gap-1 pl-4 ml-2 border-l border-hairline font-mono text-xs">
+                <Link
+                  to="/hospital"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Facility Profile
+                </Link>
+                <Link
+                  to="/hospital/requests"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Requisitions
+                </Link>
+                <Link
+                  to="/hospital/requests/new"
+                  className="px-2.5 py-1 rounded-sm text-crimson hover:bg-crimson/10 transition-colors"
+                >
+                  + New Requisition
+                </Link>
+              </nav>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
