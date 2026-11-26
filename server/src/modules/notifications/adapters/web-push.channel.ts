@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import type { NotificationChannelPort, NotificationPayload } from '../ports/notification-channel.port.js';
 import type { PushSubscriptionRepository } from '../push-subscription.repository.js';
 import type { Logger } from 'pino';
