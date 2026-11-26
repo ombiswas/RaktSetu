@@ -13,6 +13,7 @@ import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createAdminRouter } from './modules/users/admin.routes.js';
 import { createDonorRouter } from './modules/donors/donor.routes.js';
 import { createHospitalRouter } from './modules/hospitals/hospital.routes.js';
+import { createBloodRequestRouter } from './modules/blood-requests/blood-request.routes.js';
 import type { AppDependencies } from './container.js';
 
 export interface CreateAppOptions {
@@ -76,6 +77,10 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
   app.use(
     '/api/hospitals',
     createHospitalRouter(deps.hospitalController, deps.authenticateMiddleware),
+  );
+  app.use(
+    '/api/blood-requests',
+    createBloodRequestRouter(deps.bloodRequestController, deps.authenticateMiddleware),
   );
 
   // 10. Additional custom or test routes

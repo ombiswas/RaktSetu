@@ -1,0 +1,104 @@
+import { Schema, model, type Document, type Types } from 'mongoose';
+import type { BloodGroup } from '../matching/domain/bloodGroups.js';
+import type { BloodComponent, RequestUrgency } from './domain/events.js';
+import type { RequestStatus } from './domain/requestStateMachine.js';
+
+export interface IBloodRequest extends Document {
+  _id: Types.ObjectId;
+  hospitalId: Types.ObjectId;
+  bloodGroup: BloodGroup;
+  component: BloodComponent;
+  unitsNeeded: number;
+  urgency: RequestUrgency;
+  location: {
+    type: 'Point';
+    coordinates: [number, number]; // [longitude, latitude]
+  };
+  neededBy: Date;
+  status: RequestStatus;
+  unitsConfirmed: number;
+  idempotencyKey: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const bloodRequestSchema = new Schema<IBloodRequest>(
+  {
+    hospitalId: {
+      type: Schema.Types.ObjectId,
+      ref: 'Hospital',
+      required: true,
+      index: true,
+    },
+    bloodGroup: {
+      type: String,
+      enum: ['O-', 'O+', 'B-', 'B+', 'A-', 'A+', 'AB-', 'AB+'],
+      required: true,
+    },
+    component: {
+      type: String,
+      enum: ['whole_blood', 'prbc'],
+      required: true,
+    },
+    unitsNeeded: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+    urgency: {
+      type: String,
+      enum: ['critical', 'urgent', 'standard'],
+      required: true,
+    },
+    location: {
+      type: {
+        type: String,
+        enum: ['Point'],
+        default: 'Point',
+        required: true,
+      },
+      coordinates: {
+        type: [Number], // [lng, lat]
+        required: true,
+      },
+    },
+    neededBy: {
+      type: Date,
+      required: true,
+    },
+    status: {
+      type: String,
+      enum: [
+        'created',
+        'matching',
+        'notifying',
+        'partially_fulfilled',
+        'fulfilled',
+        'cancelled',
+        'expired',
+      ],
+      default: 'created',
+      required: true,
+    },
+    unitsConfirmed: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    idempotencyKey: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+// Indexes
+bloodRequestSchema.index({ hospitalId: 1, idempotencyKey: 1 }, { unique: true });
+bloodRequestSchema.index({ hospitalId: 1, createdAt: -1 });
+bloodRequestSchema.index({ status: 1, urgency: 1, neededBy: 1 });
+bloodRequestSchema.index({ location: '2dsphere' });
+
+export const BloodRequestModel = model<IBloodRequest>('BloodRequest', bloodRequestSchema);

@@ -37,12 +37,21 @@ import { HospitalService } from './modules/hospitals/hospital.service.js';
 import { HospitalController } from './modules/hospitals/hospital.controller.js';
 import { createAuthenticateMiddleware } from './common/middleware/auth.middleware.js';
 import type { RequestHandler } from 'express';
+import type { EventBusPort } from './common/ports/event-bus.port.js';
+import { InMemoryEventBusAdapter } from './common/adapters/events/in-memory-event-bus.adapter.js';
+import {
+  MongoBloodRequestRepository,
+  type BloodRequestRepositoryPort,
+} from './modules/blood-requests/blood-request.repository.js';
+import { BloodRequestService } from './modules/blood-requests/blood-request.service.js';
+import { BloodRequestController } from './modules/blood-requests/blood-request.controller.js';
 
 export interface AppDependencies {
   env: EnvConfig;
   logger: Logger;
   mongoConnection?: mongoose.Connection;
   emailSender: EmailSenderPort;
+  eventBus: EventBusPort;
   userRepository: UserRepositoryPort;
   auditRepository: AuditRepositoryPort;
   auditService: AuditService;
@@ -59,6 +68,9 @@ export interface AppDependencies {
   hospitalRepository: HospitalRepositoryPort;
   hospitalService: HospitalService;
   hospitalController: HospitalController;
+  bloodRequestRepository: BloodRequestRepositoryPort;
+  bloodRequestService: BloodRequestService;
+  bloodRequestController: BloodRequestController;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -74,6 +86,8 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     (env.BREVO_API_KEY && env.NODE_ENV === 'production'
       ? new BrevoEmailSenderAdapter(env.BREVO_API_KEY, env.EMAIL_FROM, logger)
       : new ConsoleEmailSenderAdapter(logger));
+
+  const eventBus: EventBusPort = overrides.eventBus ?? new InMemoryEventBusAdapter(logger);
 
   const userRepository = overrides.userRepository ?? new MongoUserRepository();
   const auditRepository = overrides.auditRepository ?? new MongoAuditRepository();
@@ -102,6 +116,14 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   const hospitalController =
     overrides.hospitalController ?? new HospitalController(hospitalService);
 
+  const bloodRequestRepository =
+    overrides.bloodRequestRepository ?? new MongoBloodRequestRepository();
+  const bloodRequestService =
+    overrides.bloodRequestService ??
+    new BloodRequestService(bloodRequestRepository, hospitalRepository, eventBus, logger);
+  const bloodRequestController =
+    overrides.bloodRequestController ?? new BloodRequestController(bloodRequestService);
+
   const authenticateMiddleware =
     overrides.authenticateMiddleware ?? createAuthenticateMiddleware(tokenService);
 
@@ -110,6 +132,7 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     logger,
     mongoConnection,
     emailSender,
+    eventBus,
     userRepository,
     auditRepository,
     auditService,
@@ -126,6 +149,9 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     hospitalRepository,
     hospitalService,
     hospitalController,
+    bloodRequestRepository,
+    bloodRequestService,
+    bloodRequestController,
     authenticateMiddleware,
   };
 }
