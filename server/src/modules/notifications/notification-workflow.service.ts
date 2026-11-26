@@ -108,7 +108,10 @@ export class NotificationWorkflowService {
     const expiresAt = new Date(Date.now() + waitWindow * 1000);
     const nextActionAt = expiresAt;
 
-    // Transition request status if valid
+    // Transition request status if valid (created -> matching -> notifying)
+    if (request.status === 'created' && canTransition(request.status, 'matching')) {
+      request.status = 'matching';
+    }
     if (canTransition(request.status, 'notifying')) {
       request.status = 'notifying';
     }
@@ -473,8 +476,9 @@ export class NotificationWorkflowService {
     await this.auditService.logAction({
       actorId: userId,
       action: 'DONOR_CONTACT_REVEALED',
-      targetId: request._id.toString(),
+      targetId: donor._id.toString(),
       details: {
+        requestId: request._id.toString(),
         donorId: donor._id.toString(),
         hospitalId: request.hospitalId.toString(),
         unitsConfirmed: updatedRequest.unitsConfirmed,
