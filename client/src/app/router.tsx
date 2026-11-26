@@ -1,27 +1,45 @@
+import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { PublicLayout } from './layouts/PublicLayout';
 import { DashboardLayout } from './layouts/DashboardLayout';
 import { RequireAuth } from './guards/RequireAuth';
 import { RequireRole } from './guards/RequireRole';
 import { RequireActive } from './guards/RequireActive';
-import { LandingPage } from './pages/LandingPage';
-import { PendingApprovalPage } from './pages/PendingApprovalPage';
-import { LoginForm } from '../features/auth/LoginForm';
-import { RegisterForm } from '../features/auth/RegisterForm';
-import { ForgotPasswordForm } from '../features/auth/ForgotPasswordForm';
-import { ResetPasswordForm } from '../features/auth/ResetPasswordForm';
-import { DonorDashboard } from '../features/donor/DonorDashboard';
-import { HospitalProfileScreen } from '../features/hospital/HospitalProfileScreen';
-import { RequestListPage } from '../features/requests/RequestListPage';
-import { CreateRequestForm } from '../features/requests/CreateRequestForm';
-import { RequestDetailPage } from '../features/requests/RequestDetailPage';
-import { HospitalLiveStatusPage } from '../features/requests/HospitalLiveStatusPage';
-import { DonorInboxPage } from '../features/notifications/DonorInboxPage';
-import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisationsQueue';
-import { InventoryScreen } from '../features/inventory/InventoryScreen';
-import { AnalyticsDashboard } from '../features/analytics/AnalyticsDashboard';
-import { PlanningPage } from '../features/forecasting/PlanningPage';
-import { SimulationResultsPage } from '../features/experiments/SimulationResultsPage';
+
+const PageLoader: React.FC = () => (
+  <div className="min-h-[40vh] flex items-center justify-center p-8">
+    <div className="flex items-center gap-2 font-mono text-xs text-body-mid">
+      <span className="w-2 h-2 rounded-full bg-accent-sunset animate-pulse" />
+      <span>LOADING VIEW...</span>
+    </div>
+  </div>
+);
+
+const withSuspense = (Component: React.ComponentType) => (
+  <Suspense fallback={<PageLoader />}>
+    <Component />
+  </Suspense>
+);
+
+// Route-level code-splitting via React.lazy
+const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })));
+const PendingApprovalPage = lazy(() => import('./pages/PendingApprovalPage').then((m) => ({ default: m.PendingApprovalPage })));
+const LoginForm = lazy(() => import('../features/auth/LoginForm').then((m) => ({ default: m.LoginForm })));
+const RegisterForm = lazy(() => import('../features/auth/RegisterForm').then((m) => ({ default: m.RegisterForm })));
+const ForgotPasswordForm = lazy(() => import('../features/auth/ForgotPasswordForm').then((m) => ({ default: m.ForgotPasswordForm })));
+const ResetPasswordForm = lazy(() => import('../features/auth/ResetPasswordForm').then((m) => ({ default: m.ResetPasswordForm })));
+const DonorDashboard = lazy(() => import('../features/donor/DonorDashboard').then((m) => ({ default: m.DonorDashboard })));
+const HospitalProfileScreen = lazy(() => import('../features/hospital/HospitalProfileScreen').then((m) => ({ default: m.HospitalProfileScreen })));
+const RequestListPage = lazy(() => import('../features/requests/RequestListPage').then((m) => ({ default: m.RequestListPage })));
+const CreateRequestForm = lazy(() => import('../features/requests/CreateRequestForm').then((m) => ({ default: m.CreateRequestForm })));
+const RequestDetailPage = lazy(() => import('../features/requests/RequestDetailPage').then((m) => ({ default: m.RequestDetailPage })));
+const HospitalLiveStatusPage = lazy(() => import('../features/requests/HospitalLiveStatusPage').then((m) => ({ default: m.HospitalLiveStatusPage })));
+const DonorInboxPage = lazy(() => import('../features/notifications/DonorInboxPage').then((m) => ({ default: m.DonorInboxPage })));
+const PendingOrganisationsQueue = lazy(() => import('../features/admin/PendingOrganisationsQueue').then((m) => ({ default: m.PendingOrganisationsQueue })));
+const InventoryScreen = lazy(() => import('../features/inventory/InventoryScreen').then((m) => ({ default: m.InventoryScreen })));
+const AnalyticsDashboard = lazy(() => import('../features/analytics/AnalyticsDashboard').then((m) => ({ default: m.AnalyticsDashboard })));
+const PlanningPage = lazy(() => import('../features/forecasting/PlanningPage').then((m) => ({ default: m.PlanningPage })));
+const SimulationResultsPage = lazy(() => import('../features/experiments/SimulationResultsPage').then((m) => ({ default: m.SimulationResultsPage })));
 
 export const router = createBrowserRouter([
   // Public Routes
@@ -30,23 +48,23 @@ export const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: <LandingPage />,
+        element: withSuspense(LandingPage),
       },
       {
         path: '/login',
-        element: <LoginForm />,
+        element: withSuspense(LoginForm),
       },
       {
         path: '/register',
-        element: <RegisterForm />,
+        element: withSuspense(RegisterForm),
       },
       {
         path: '/forgot-password',
-        element: <ForgotPasswordForm />,
+        element: withSuspense(ForgotPasswordForm),
       },
       {
         path: '/reset-password',
-        element: <ResetPasswordForm />,
+        element: withSuspense(ResetPasswordForm),
       },
     ],
   },
@@ -62,7 +80,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <PendingApprovalPage />,
+        element: withSuspense(PendingApprovalPage),
       },
     ],
   },
@@ -80,11 +98,11 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <DonorDashboard />,
+        element: withSuspense(DonorDashboard),
       },
       {
         path: 'inbox',
-        element: <DonorInboxPage />,
+        element: withSuspense(DonorInboxPage),
       },
     ],
   },
@@ -104,39 +122,39 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <HospitalProfileScreen />,
+        element: withSuspense(HospitalProfileScreen),
       },
       {
         path: 'requests',
-        element: <RequestListPage />,
+        element: withSuspense(RequestListPage),
       },
       {
         path: 'requests/new',
-        element: <CreateRequestForm />,
+        element: withSuspense(CreateRequestForm),
       },
       {
         path: 'requests/:id',
-        element: <RequestDetailPage />,
+        element: withSuspense(RequestDetailPage),
       },
       {
         path: 'requests/:id/live',
-        element: <HospitalLiveStatusPage />,
+        element: withSuspense(HospitalLiveStatusPage),
       },
       {
         path: 'inventory',
-        element: <InventoryScreen />,
+        element: withSuspense(InventoryScreen),
       },
       {
         path: 'planning',
-        element: <PlanningPage />,
+        element: withSuspense(PlanningPage),
       },
       {
         path: 'experiments',
-        element: <SimulationResultsPage />,
+        element: withSuspense(SimulationResultsPage),
       },
       {
         path: 'analytics',
-        element: <AnalyticsDashboard />,
+        element: withSuspense(AnalyticsDashboard),
       },
     ],
   },
@@ -156,19 +174,19 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <PendingOrganisationsQueue />,
+        element: withSuspense(PendingOrganisationsQueue),
       },
       {
         path: 'analytics',
-        element: <AnalyticsDashboard />,
+        element: withSuspense(AnalyticsDashboard),
       },
       {
         path: 'planning',
-        element: <PlanningPage />,
+        element: withSuspense(PlanningPage),
       },
       {
         path: 'experiments',
-        element: <SimulationResultsPage />,
+        element: withSuspense(SimulationResultsPage),
       },
     ],
   },
