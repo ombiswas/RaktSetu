@@ -1,4 +1,4 @@
-name: CI
+name: CI & Deployment Pipeline
 
 on:
   push:
@@ -8,51 +8,121 @@ on:
     branches:
       - main
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   server:
-    name: Server CI
+    name: Server (Lint, Typecheck, Test, Build)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: 'npm'
+          cache-dependency-path: 'server/package-lock.json'
 
-      - name: Server Check (Placeholder)
-        run: |
-          echo "Server CI placeholder - tests, linting, and typecheck to be added"
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint codebase
+        run: npm run lint
+
+      - name: Typecheck TypeScript
+        run: npm run typecheck
+
+      - name: Run test suite
+        run: npm run test
+
+      - name: Build production bundle
+        run: npm run build
 
   client:
-    name: Client CI
+    name: Client (Lint, Typecheck, Build)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: 'npm'
+          cache-dependency-path: 'client/package-lock.json'
 
-      - name: Client Check (Placeholder)
-        run: |
-          echo "Client CI placeholder - tests, linting, and typecheck to be added"
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint codebase
+        run: npm run lint
+
+      - name: Typecheck TypeScript
+        run: npm run typecheck
+
+      - name: Build production bundle
+        run: npm run build
 
   ml-service:
-    name: ML Service CI
+    name: ML Service (Lint, Test)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml-service
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
+      - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: 'pip'
 
-      - name: ML Service Check (Placeholder)
+      - name: Install dependencies
         run: |
-          echo "ML Service CI placeholder - pytest, ruff, and typecheck to be added"
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ruff lint
+        run: ruff check .
+
+      - name: Run pytest suite
+        run: pytest -v
+
+  deploy:
+    name: Deploy Gatekeeper (main branch only)
+    needs: [server, client, ml-service]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Trigger Render Deploy Hook (if configured)
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          echo "Triggering Render deployment webhook..."
+          curl -sS -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Render deploy hook triggered successfully."
+
+      - name: Deployment Gate Passed
+        run: |
+          echo "=========================================================="
+          echo "All unit tests, lint checks, type checks, and production builds"
+          echo "passed successfully on main branch."
+          echo "Render and Vercel will process automatic deployment."
+          echo "=========================================================="
