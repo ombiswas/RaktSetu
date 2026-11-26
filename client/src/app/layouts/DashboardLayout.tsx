@@ -63,6 +63,12 @@ export const DashboardLayout: React.FC = () => {
                   Inventory
                 </Link>
                 <Link
+                  to="/hospital/planning"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Demand Planning
+                </Link>
+                <Link
                   to="/hospital/analytics"
                   className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
                 >
@@ -90,6 +96,12 @@ export const DashboardLayout: React.FC = () => {
                   className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
                 >
                   System Analytics
+                </Link>
+                <Link
+                  to="/admin/planning"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Demand Planning
                 </Link>
               </nav>
             )}

@@ -20,6 +20,7 @@ import { DonorInboxPage } from '../features/notifications/DonorInboxPage';
 import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisationsQueue';
 import { InventoryScreen } from '../features/inventory/InventoryScreen';
 import { AnalyticsDashboard } from '../features/analytics/AnalyticsDashboard';
+import { PlanningPage } from '../features/forecasting/PlanningPage';
 
 export const router = createBrowserRouter([
   // Public Routes
@@ -125,6 +126,10 @@ export const router = createBrowserRouter([
         element: <InventoryScreen />,
       },
       {
+        path: 'planning',
+        element: <PlanningPage />,
+      },
+      {
         path: 'analytics',
         element: <AnalyticsDashboard />,
       },
@@ -151,6 +156,10 @@ export const router = createBrowserRouter([
       {
         path: 'analytics',
         element: <AnalyticsDashboard />,
+      },
+      {
+        path: 'planning',
+        element: <PlanningPage />,
       },
     ],
   },
