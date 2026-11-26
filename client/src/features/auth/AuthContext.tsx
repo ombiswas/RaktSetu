@@ -29,6 +29,8 @@ interface AuthContextType {
   refreshUser: () => Promise<User | null>;
 }
 
+const SESSION_HINT_KEY = 'raktsetu_session_active';
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -36,6 +38,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshUser = useCallback(async (): Promise<User | null> => {
+    // Avoid speculative network requests if user has never logged in on this browser
+    if (typeof window !== 'undefined' && !localStorage.getItem(SESSION_HINT_KEY)) {
+      setAccessToken(null);
+      setUser(null);
+      setIsLoading(false);
+      return null;
+    }
+
     try {
       // First attempt token refresh via httpOnly cookie
       const refreshRes = await fetch('/api/auth/refresh', {
@@ -45,6 +55,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       if (!refreshRes.ok) {
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem(SESSION_HINT_KEY);
+        }
         setAccessToken(null);
         setUser(null);
         return null;
@@ -52,12 +65,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       const refreshData = (await refreshRes.json()) as AuthResponse;
       setAccessToken(refreshData.accessToken);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(SESSION_HINT_KEY, 'true');
+      }
 
       // Fetch latest profile state
       const meData = await http.get<{ user: User }>('/auth/me');
       setUser(meData.user);
       return meData.user;
     } catch {
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(SESSION_HINT_KEY);
+      }
       setAccessToken(null);
       setUser(null);
       return null;
@@ -72,6 +91,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password: string): Promise<User> => {
     const data = await http.post<AuthResponse>('/auth/login', { email, password });
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(SESSION_HINT_KEY, 'true');
+    }
     setAccessToken(data.accessToken);
     setUser(data.user);
     return data.user;
@@ -83,6 +105,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     role: 'donor' | 'hospital' | 'bloodbank',
   ): Promise<User> => {
     const data = await http.post<AuthResponse>('/auth/register', { email, password, role });
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(SESSION_HINT_KEY, 'true');
+    }
     setAccessToken(data.accessToken);
     setUser(data.user);
     return data.user;
@@ -94,6 +119,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // Ignore logout errors
     } finally {
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(SESSION_HINT_KEY);
+      }
       setAccessToken(null);
       setUser(null);
     }
