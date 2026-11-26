@@ -15,6 +15,8 @@ import { HospitalProfileScreen } from '../features/hospital/HospitalProfileScree
 import { RequestListPage } from '../features/requests/RequestListPage';
 import { CreateRequestForm } from '../features/requests/CreateRequestForm';
 import { RequestDetailPage } from '../features/requests/RequestDetailPage';
+import { HospitalLiveStatusPage } from '../features/requests/HospitalLiveStatusPage';
+import { DonorInboxPage } from '../features/notifications/DonorInboxPage';
 import { PendingOrganisationsQueue } from '../features/admin/PendingOrganisationsQueue';
 
 export const router = createBrowserRouter([
@@ -76,6 +78,10 @@ export const router = createBrowserRouter([
         index: true,
         element: <DonorDashboard />,
       },
+      {
+        path: 'inbox',
+        element: <DonorInboxPage />,
+      },
     ],
   },
 
@@ -107,6 +113,10 @@ export const router = createBrowserRouter([
       {
         path: 'requests/:id',
         element: <RequestDetailPage />,
+      },
+      {
+        path: 'requests/:id/live',
+        element: <HospitalLiveStatusPage />,
       },
     ],
   },

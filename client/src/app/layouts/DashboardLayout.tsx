@@ -64,6 +64,24 @@ export const DashboardLayout: React.FC = () => {
                 </Link>
               </nav>
             )}
+
+            {user && user.role === 'donor' && (
+              <nav className="hidden md:flex items-center gap-1 pl-4 ml-2 border-l border-hairline font-mono text-xs">
+                <Link
+                  to="/donor"
+                  className="px-2.5 py-1 rounded-sm text-ink-muted hover:text-ink hover:bg-canvas-soft transition-colors"
+                >
+                  Profile & Eligibility
+                </Link>
+                <Link
+                  to="/donor/inbox"
+                  className="px-2.5 py-1 rounded-sm text-crimson hover:bg-crimson/10 transition-colors flex items-center gap-1.5"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse" />
+                  Dispatch Inbox
+                </Link>
+              </nav>
+            )}
           </div>
 
           <div className="flex items-center gap-3">

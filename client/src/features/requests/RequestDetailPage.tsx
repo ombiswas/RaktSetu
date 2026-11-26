@@ -186,6 +186,12 @@ export const RequestDetailPage: React.FC = () => {
 
         {!isTerminal && (
           <div className="flex items-center gap-2">
+            <Link to={`/hospital/requests/${requestItem._id}/live`}>
+              <Button variant="outline-sm" className="text-crimson border-crimson/30 hover:bg-crimson/10">
+                <span className="w-2 h-2 rounded-full bg-crimson animate-pulse mr-1.5" />
+                Live Dispatch
+              </Button>
+            </Link>
             <Button
               variant="outline-sm"
               onClick={() => {
