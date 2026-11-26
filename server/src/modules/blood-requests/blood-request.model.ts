@@ -136,7 +136,9 @@ const bloodRequestSchema = new Schema<IBloodRequest>(
 // Indexes
 bloodRequestSchema.index({ hospitalId: 1, idempotencyKey: 1 }, { unique: true });
 bloodRequestSchema.index({ hospitalId: 1, createdAt: -1 });
+bloodRequestSchema.index({ hospitalId: 1, status: 1, createdAt: -1 });
 bloodRequestSchema.index({ status: 1, urgency: 1, neededBy: 1 });
+bloodRequestSchema.index({ 'workflow.nextActionAt': 1, status: 1 });
 bloodRequestSchema.index({ location: '2dsphere' });
 
 export const BloodRequestModel = model<IBloodRequest>('BloodRequest', bloodRequestSchema);
