@@ -11,7 +11,15 @@ import { ErrorState } from '../../components/ui/ErrorState';
 import { LocationPicker } from '../../components/map/LocationPicker';
 import { useToast } from '../../components/ui/Toast';
 import { http, ApiError } from '../../lib/http';
-import type { BloodRequest, RequestUrgency, RequestStatus } from './types';
+import type { BloodRequest, RequestUrgency, RequestStatus, MatchRun } from './types';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from '../../components/ui/Table';
 
 export const RequestDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -29,7 +37,15 @@ export const RequestDetailPage: React.FC = () => {
     enabled: Boolean(id),
   });
 
+  const { data: matchRunsData } = useQuery<{ matchRuns: MatchRun[] }>({
+    queryKey: ['blood-request-match-runs', id],
+    queryFn: () => http.get<{ matchRuns: MatchRun[] }>(`/blood-requests/${id}/match-runs`),
+    enabled: Boolean(id),
+  });
+
   const requestItem = data?.request;
+  const matchRuns = matchRunsData?.matchRuns ?? [];
+  const latestMatchRun = matchRuns[0];
 
   const handleCancelRequest = async () => {
     if (!id) return;
@@ -266,6 +282,87 @@ export const RequestDetailPage: React.FC = () => {
             />
           </div>
         </div>
+      </div>
+
+      {/* Matched Voluntary Donor Queue (Coarse Anonymized View) */}
+      <div className="bg-card border border-hairline rounded-sm p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <span className="font-mono text-xs uppercase tracking-wider text-crimson">
+                Clinical Match Ledger
+              </span>
+              {latestMatchRun && (
+                <Badge variant="outline">
+                  {latestMatchRun.strategy.toUpperCase()} v{latestMatchRun.algorithmVersion}
+                </Badge>
+              )}
+            </div>
+            <h2 className="text-base text-ink font-sans">
+              Matched Voluntary Donor Queue (Privacy Masked)
+            </h2>
+          </div>
+
+          {latestMatchRun && latestMatchRun.radiusSteps.length > 0 && (
+            <div className="flex items-center gap-2 text-xs font-mono text-ink-muted">
+              <span>EXPANSION STEPS:</span>
+              {latestMatchRun.radiusSteps.map((step) => (
+                <span
+                  key={step.step}
+                  className="px-2 py-0.5 rounded-sm bg-canvas-soft border border-hairline text-ink"
+                >
+                  {step.radiusMetres / 1000}km ({step.candidatesFound})
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {!latestMatchRun || latestMatchRun.candidates.length === 0 ? (
+          <div className="py-8 text-center">
+            <p className="text-xs text-ink-muted">
+              {requestItem.status === 'created'
+                ? 'Request has been logged. Matching engine evaluates eligible donors upon dispatch trigger.'
+                : 'No compatible voluntary donors found within active search radius steps.'}
+            </p>
+          </div>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Anonymized Donor ID</TableHead>
+                <TableHead>Group</TableHead>
+                <TableHead>Distance</TableHead>
+                <TableHead>Est. Travel Time</TableHead>
+                <TableHead>Compatibility Score</TableHead>
+                <TableHead className="text-right">Coarse Coordinates</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {latestMatchRun.candidates.map((c) => (
+                <TableRow key={c.anonymizedDonorId}>
+                  <TableCell className="font-mono text-xs text-ink">
+                    {c.anonymizedDonorId}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs text-crimson">{c.bloodGroup}</TableCell>
+                  <TableCell className="font-mono text-xs">
+                    {(c.distanceMetres / 1000).toFixed(1)} km
+                  </TableCell>
+                  <TableCell className="font-mono text-xs text-ink-muted">
+                    {c.estimatedTravelMinutes !== undefined
+                      ? `${c.estimatedTravelMinutes} min`
+                      : '—'}
+                  </TableCell>
+                  <TableCell className="font-mono text-xs text-ink">{c.score.toFixed(3)}</TableCell>
+                  <TableCell className="font-mono text-xs text-ink-muted text-right">
+                    [{c.coarseLocation.coordinates[0].toFixed(2)},{' '}
+                    {c.coarseLocation.coordinates[1].toFixed(2)}]
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
 
       {/* Cancel Confirmation Dialog */}

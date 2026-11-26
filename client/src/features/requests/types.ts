@@ -37,3 +37,38 @@ export interface BloodRequestListResponse {
   limit: number;
   totalPages: number;
 }
+
+export interface MatchRunCandidate {
+  anonymizedDonorId: string;
+  score: number;
+  distanceMetres: number;
+  estimatedTravelMinutes?: number;
+  bloodGroup: string;
+  coarseLocation: {
+    type: 'Point';
+    coordinates: [number, number];
+  };
+}
+
+export interface MatchRun {
+  _id: string;
+  requestId: string;
+  strategy: string;
+  algorithmVersion: string;
+  config: {
+    minCandidates: number;
+    radiusStepsMetres: number[];
+  };
+  radiusSteps: Array<{
+    step: number;
+    radiusMetres: number;
+    candidatesFound: number;
+  }>;
+  candidates: MatchRunCandidate[];
+  timings: {
+    startedAt: string;
+    completedAt: string;
+    durationMs: number;
+  };
+  createdAt: string;
+}
