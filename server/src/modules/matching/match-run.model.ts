@@ -1,5 +1,17 @@
 import { Schema, model, type Document, type Types } from 'mongoose';
 
+export interface ICandidateExplanation {
+  p: number;
+  accessibility: number;
+  finalScore: number;
+  rank: number;
+}
+
+export interface IMlPredictionRecord {
+  donorId: Types.ObjectId;
+  probability: number;
+}
+
 export interface IMatchRunCandidate {
   donorId: Types.ObjectId;
   score: number;
@@ -10,6 +22,7 @@ export interface IMatchRunCandidate {
     type: 'Point';
     coordinates: [number, number];
   };
+  explanation?: ICandidateExplanation;
 }
 
 export interface IRadiusStepRecord {
@@ -24,6 +37,10 @@ export interface IMatchRun extends Document {
   hospitalId: Types.ObjectId;
   strategy: string;
   algorithmVersion: string;
+  fallbackUsed?: boolean;
+  fallbackReason?: string;
+  modelVersion?: string;
+  mlPredictions?: IMlPredictionRecord[];
   config: {
     minCandidates: number;
     radiusStepsMetres: number[];
@@ -39,6 +56,24 @@ export interface IMatchRun extends Document {
   createdAt: Date;
   updatedAt: Date;
 }
+
+const candidateExplanationSchema = new Schema<ICandidateExplanation>(
+  {
+    p: { type: Number, required: true },
+    accessibility: { type: Number, required: true },
+    finalScore: { type: Number, required: true },
+    rank: { type: Number, required: true },
+  },
+  { _id: false },
+);
+
+const mlPredictionRecordSchema = new Schema<IMlPredictionRecord>(
+  {
+    donorId: { type: Schema.Types.ObjectId, ref: 'Donor', required: true },
+    probability: { type: Number, required: true },
+  },
+  { _id: false },
+);
 
 const matchRunCandidateSchema = new Schema<IMatchRunCandidate>(
   {
@@ -59,6 +94,7 @@ const matchRunCandidateSchema = new Schema<IMatchRunCandidate>(
         required: true,
       },
     },
+    explanation: { type: candidateExplanationSchema },
   },
   { _id: false },
 );
@@ -88,6 +124,10 @@ const matchRunSchema = new Schema<IMatchRun>(
     },
     strategy: { type: String, required: true },
     algorithmVersion: { type: String, required: true },
+    fallbackUsed: { type: Boolean, default: false },
+    fallbackReason: { type: String },
+    modelVersion: { type: String },
+    mlPredictions: { type: [mlPredictionRecordSchema], default: [] },
     config: {
       minCandidates: { type: Number, required: true },
       radiusStepsMetres: { type: [Number], required: true },

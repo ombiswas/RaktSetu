@@ -1,4 +1,10 @@
-import { MatchRunModel, type IMatchRun, type IMatchRunCandidate, type IRadiusStepRecord } from './match-run.model.js';
+import {
+  MatchRunModel,
+  type IMatchRun,
+  type IMatchRunCandidate,
+  type IMlPredictionRecord,
+  type IRadiusStepRecord,
+} from './match-run.model.js';
 import type { Types } from 'mongoose';
 
 export interface CreateMatchRunDto {
@@ -6,6 +12,10 @@ export interface CreateMatchRunDto {
   hospitalId: string | Types.ObjectId;
   strategy: string;
   algorithmVersion: string;
+  fallbackUsed?: boolean;
+  fallbackReason?: string;
+  modelVersion?: string;
+  mlPredictions?: IMlPredictionRecord[];
   config: {
     minCandidates: number;
     radiusStepsMetres: number[];
