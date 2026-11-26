@@ -56,10 +56,17 @@ import {
 import type { RoutingProviderPort } from './modules/matching/ports/routing-provider.port.js';
 import { HaversineProvider } from './modules/matching/adapters/routing/haversine.provider.js';
 import { OpenRouteServiceProvider } from './modules/matching/adapters/routing/open-routeservice.provider.js';
+import type { ResponsePredictorPort } from './modules/matching/ports/response-predictor.port.js';
+import { HttpResponsePredictor } from './modules/matching/adapters/ml/http-response-predictor.adapter.js';
 import {
   ProximityBaselineStrategy,
+  GeoOnlyStrategy,
+  MlOnlyStrategy,
+  HybridStrategy,
+  StrategyRegistry,
   type RankingStrategy,
 } from './modules/matching/domain/ranking.js';
+import { MATCHING_CONFIG } from './modules/matching/matching.config.js';
 import { MatchingEngineService } from './modules/matching/matching-engine.service.js';
 import type { RequestCreatedEvent } from './modules/blood-requests/domain/events.js';
 import { NotificationRepository } from './modules/notifications/notification.repository.js';
@@ -100,6 +107,8 @@ export interface AppDependencies {
   candidateRepository: CandidateRepositoryPort;
   matchRunRepository: MatchRunRepositoryPort;
   routingProvider: RoutingProviderPort;
+  responsePredictor: ResponsePredictorPort;
+  strategyRegistry: StrategyRegistry;
   rankingStrategy: RankingStrategy;
   matchingEngineService: MatchingEngineService;
   notificationRepository: NotificationRepository;
@@ -173,7 +182,32 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
         })
       : haversineProvider);
 
-  const rankingStrategy = overrides.rankingStrategy ?? new ProximityBaselineStrategy();
+  const responsePredictor: ResponsePredictorPort =
+    overrides.responsePredictor ??
+    new HttpResponsePredictor({
+      baseUrl: env.ML_SERVICE_URL,
+      apiKey: env.ML_SERVICE_API_KEY,
+      timeoutMs: MATCHING_CONFIG.predictorTimeoutMs,
+      maxRetries: MATCHING_CONFIG.predictorMaxRetries,
+      failureThreshold: MATCHING_CONFIG.circuitBreaker.failureThreshold,
+      resetTimeoutMs: MATCHING_CONFIG.circuitBreaker.resetTimeoutMs,
+      logger,
+    });
+
+  const strategyRegistry =
+    overrides.strategyRegistry ??
+    new StrategyRegistry()
+      .register(new ProximityBaselineStrategy())
+      .register(new GeoOnlyStrategy(MATCHING_CONFIG))
+      .register(new MlOnlyStrategy(responsePredictor, MATCHING_CONFIG))
+      .register(new HybridStrategy(responsePredictor, MATCHING_CONFIG));
+
+  if (strategyRegistry.has(env.MATCHING_STRATEGY)) {
+    strategyRegistry.setDefault(env.MATCHING_STRATEGY);
+  }
+
+  const rankingStrategy =
+    overrides.rankingStrategy ?? strategyRegistry.get(env.MATCHING_STRATEGY);
 
   const matchingEngineService =
     overrides.matchingEngineService ??
@@ -273,6 +307,8 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     candidateRepository,
     matchRunRepository,
     routingProvider,
+    responsePredictor,
+    strategyRegistry,
     rankingStrategy,
     matchingEngineService,
     notificationRepository,

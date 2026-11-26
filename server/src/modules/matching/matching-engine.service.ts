@@ -5,7 +5,11 @@ import type { RoutingProviderPort } from './ports/routing-provider.port.js';
 import type { BloodRequestRepositoryPort } from '../blood-requests/blood-request.repository.js';
 import type { HospitalRepositoryPort } from '../hospitals/hospital.repository.js';
 import type { EventBusPort } from '../../common/ports/event-bus.port.js';
-import type { RankingStrategy } from './domain/ranking.js';
+import {
+  normalizeRankingOutput,
+  type CandidateExplanation,
+  type RankingStrategy,
+} from './domain/ranking.js';
 import type { Logger } from '../../common/logger/logger.js';
 import type { IBloodRequest } from '../blood-requests/blood-request.model.js';
 import type { IMatchRun } from './match-run.model.js';
@@ -31,6 +35,7 @@ export interface AnonymizedMatchRunCandidate {
     type: 'Point';
     coordinates: [number, number];
   };
+  explanation?: CandidateExplanation;
 }
 
 export interface AnonymizedMatchRun {
@@ -38,6 +43,9 @@ export interface AnonymizedMatchRun {
   requestId: Types.ObjectId | string;
   strategy: string;
   algorithmVersion: string;
+  fallbackUsed?: boolean;
+  fallbackReason?: string;
+  modelVersion?: string;
   config: {
     minCandidates: number;
     radiusStepsMetres: number[];
@@ -167,7 +175,7 @@ export class MatchingEngineService {
     );
 
     // Apply ranking strategy (medical compatibility and eligibility are already hard-filtered)
-    const rankedCandidates = await this.rankingStrategy.rank(
+    const rawRankingResult = await this.rankingStrategy.rank(
       accumulatedCandidates,
       {
         requestId: request._id.toString(),
@@ -178,6 +186,7 @@ export class MatchingEngineService {
         urgency: request.urgency,
         location: request.location,
         neededBy: request.neededBy,
+        createdAt: request.createdAt,
       },
       {
         minCandidates,
@@ -186,23 +195,39 @@ export class MatchingEngineService {
       },
     );
 
-    // Map to persistent candidate entries with coarse locations for privacy
-    const persistentCandidates = rankedCandidates.map((r) => ({
+    const rankingResult = normalizeRankingOutput(
+      rawRankingResult,
+      this.rankingStrategy.name,
+      this.rankingStrategy.version,
+    );
+
+    // Map to persistent candidate entries with coarse locations for privacy and explanations
+    const persistentCandidates = rankingResult.rankedCandidates.map((r) => ({
       donorId: new mongoose.Types.ObjectId(r.donorId),
       score: r.score,
       distanceMetres: r.distanceMetres,
       estimatedTravelMinutes: r.estimatedTravelMinutes,
       bloodGroup: r.bloodGroup,
       coarseLocation: toCoarseLocation(r.location),
+      explanation: r.explanation,
     }));
 
     const completedAt = new Date();
 
+    const mlPredictions = rankingResult.mlPredictions?.map((p) => ({
+      donorId: new mongoose.Types.ObjectId(p.donorId),
+      probability: p.probability,
+    }));
+
     const matchRun = await this.matchRunRepository.create({
       requestId: request._id,
       hospitalId: request.hospitalId,
-      strategy: this.rankingStrategy.name,
-      algorithmVersion: this.rankingStrategy.version,
+      strategy: rankingResult.strategy,
+      algorithmVersion: rankingResult.version,
+      fallbackUsed: rankingResult.fallbackUsed,
+      fallbackReason: rankingResult.fallbackReason,
+      modelVersion: rankingResult.modelVersion,
+      mlPredictions,
       config: {
         minCandidates,
         radiusStepsMetres,
@@ -221,7 +246,9 @@ export class MatchingEngineService {
       {
         matchRunId: matchRun._id,
         requestId: request._id,
-        candidatesRanked: rankedCandidates.length,
+        strategy: rankingResult.strategy,
+        fallbackUsed: rankingResult.fallbackUsed,
+        candidatesRanked: rankingResult.rankedCandidates.length,
       },
       'MatchRun completed and recorded',
     );
@@ -232,28 +259,42 @@ export class MatchingEngineService {
   async getMatchRunsForRequest(
     userId: string,
     requestId: string,
+    userRole?: string,
   ): Promise<AnonymizedMatchRun[]> {
-    const hospital = await this.hospitalRepository.findByUserId(userId);
-    if (!hospital) {
-      throw new ForbiddenError('Hospital profile required.');
-    }
+    const isAdmin = userRole === 'admin';
 
-    const bloodRequest = await this.bloodRequestRepository.findByIdAndHospitalId(
-      requestId,
-      hospital._id.toString(),
-    );
-    if (!bloodRequest) {
-      throw new NotFoundError(`Blood request '${requestId}' not found`);
+    if (!isAdmin) {
+      const hospital = await this.hospitalRepository.findByUserId(userId);
+      if (!hospital) {
+        throw new ForbiddenError('Hospital profile required.');
+      }
+
+      const bloodRequest = await this.bloodRequestRepository.findByIdAndHospitalId(
+        requestId,
+        hospital._id.toString(),
+      );
+      if (!bloodRequest) {
+        throw new NotFoundError(`Blood request '${requestId}' not found`);
+      }
+    } else {
+      const bloodRequest = await this.bloodRequestRepository.findById(requestId);
+      if (!bloodRequest) {
+        throw new NotFoundError(`Blood request '${requestId}' not found`);
+      }
     }
 
     const runs = await this.matchRunRepository.findByRequestId(requestId);
 
-    // Anonymize donor identification: provide coarse location and masked ID
+    // Anonymize donor identification: provide coarse location and masked ID.
+    // Crucial requirement: per-candidate explanations and audit fields are shown to Admin ONLY.
     return runs.map((run) => ({
       _id: run._id,
       requestId: run.requestId,
       strategy: run.strategy,
       algorithmVersion: run.algorithmVersion,
+      fallbackUsed: isAdmin ? run.fallbackUsed : undefined,
+      fallbackReason: isAdmin ? run.fallbackReason : undefined,
+      modelVersion: isAdmin ? run.modelVersion : undefined,
       config: run.config,
       radiusSteps: run.radiusSteps,
       timings: run.timings,
@@ -264,6 +305,8 @@ export class MatchingEngineService {
         estimatedTravelMinutes: c.estimatedTravelMinutes,
         bloodGroup: c.bloodGroup,
         coarseLocation: c.coarseLocation,
+        // Explanation shown to Admin ONLY
+        explanation: isAdmin ? c.explanation : undefined,
       })),
       createdAt: run.createdAt,
     }));

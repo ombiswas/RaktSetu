@@ -124,6 +124,7 @@ export class BloodRequestController {
       const matchRuns = await this.matchingEngineService.getMatchRunsForRequest(
         req.user.id,
         id,
+        req.user.role,
       );
       res.status(200).json({ matchRuns });
     } catch (err) {

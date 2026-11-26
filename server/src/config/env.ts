@@ -27,6 +27,11 @@ export const envSchema = z.object({
   VAPID_PUBLIC_KEY: z.string().optional(),
   VAPID_PRIVATE_KEY: z.string().optional(),
   VAPID_SUBJECT: z.string().default('mailto:admin@raktsetu.org'),
+  ML_SERVICE_URL: z.string().url().default('http://localhost:7860'),
+  ML_SERVICE_API_KEY: z.string().default('raktsetu-dev-internal-key-secure'),
+  MATCHING_STRATEGY: z
+    .enum(['hybrid', 'geo_only', 'ml_only', 'proximity_baseline'])
+    .default('hybrid'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
