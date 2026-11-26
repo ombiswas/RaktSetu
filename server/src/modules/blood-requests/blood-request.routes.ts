@@ -63,6 +63,7 @@ export function createBloodRequestRouter(
   router.post('/', validate(createBloodRequestSchema), controller.createRequest);
   router.get('/', validate(listBloodRequestsSchema), controller.listRequests);
   router.get('/:id', validate(requestIdParamSchema), controller.getRequestById);
+  router.get('/:id/match-runs', validate(requestIdParamSchema), controller.getMatchRuns);
   router.post('/:id/cancel', validate(requestIdParamSchema), controller.cancelRequest);
   router.post('/:id/close', validate(requestIdParamSchema), controller.closeRequest);
 

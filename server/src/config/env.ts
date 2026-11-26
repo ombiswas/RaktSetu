@@ -21,6 +21,7 @@ export const envSchema = z.object({
   REFRESH_TOKEN_EXPIRES_IN_DAYS: z.coerce.number().int().positive().default(7),
   PASSWORD_RESET_EXPIRES_IN_HOURS: z.coerce.number().int().positive().default(1),
   BREVO_API_KEY: z.string().optional(),
+  ORS_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default('noreply@raktsetu.org'),
   APP_URL: z.string().default('http://localhost:5173'),
 });

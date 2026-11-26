@@ -1,12 +1,16 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { BloodRequestService, ListBloodRequestsQuery } from './blood-request.service.js';
+import type { MatchingEngineService } from '../matching/matching-engine.service.js';
 import type { BloodGroup } from '../matching/domain/bloodGroups.js';
 import type { RequestUrgency } from './domain/events.js';
 import type { RequestStatus } from './domain/requestStateMachine.js';
 import { UnauthorizedError, ValidationError } from '../../common/errors/app-error.js';
 
 export class BloodRequestController {
-  constructor(private readonly bloodRequestService: BloodRequestService) {}
+  constructor(
+    private readonly bloodRequestService: BloodRequestService,
+    private readonly matchingEngineService?: MatchingEngineService,
+  ) {}
 
   createRequest = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
@@ -101,6 +105,27 @@ export class BloodRequestController {
       const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
       const request = await this.bloodRequestService.closeRequest(req.user.id, id);
       res.status(200).json({ message: 'Blood request closed successfully', request });
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getMatchRuns = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+      if (!this.matchingEngineService) {
+        res.status(200).json({ matchRuns: [] });
+        return;
+      }
+
+      const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+      const matchRuns = await this.matchingEngineService.getMatchRunsForRequest(
+        req.user.id,
+        id,
+      );
+      res.status(200).json({ matchRuns });
     } catch (err) {
       next(err);
     }

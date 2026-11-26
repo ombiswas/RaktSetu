@@ -45,6 +45,22 @@ import {
 } from './modules/blood-requests/blood-request.repository.js';
 import { BloodRequestService } from './modules/blood-requests/blood-request.service.js';
 import { BloodRequestController } from './modules/blood-requests/blood-request.controller.js';
+import {
+  MongoCandidateRepository,
+  type CandidateRepositoryPort,
+} from './modules/matching/candidate.repository.js';
+import {
+  MongoMatchRunRepository,
+  type MatchRunRepositoryPort,
+} from './modules/matching/match-run.repository.js';
+import type { RoutingProviderPort } from './modules/matching/ports/routing-provider.port.js';
+import { HaversineProvider } from './modules/matching/adapters/routing/haversine.provider.js';
+import { OpenRouteServiceProvider } from './modules/matching/adapters/routing/open-routeservice.provider.js';
+import {
+  ProximityBaselineStrategy,
+  type RankingStrategy,
+} from './modules/matching/domain/ranking.js';
+import { MatchingEngineService } from './modules/matching/matching-engine.service.js';
 
 export interface AppDependencies {
   env: EnvConfig;
@@ -71,6 +87,11 @@ export interface AppDependencies {
   bloodRequestRepository: BloodRequestRepositoryPort;
   bloodRequestService: BloodRequestService;
   bloodRequestController: BloodRequestController;
+  candidateRepository: CandidateRepositoryPort;
+  matchRunRepository: MatchRunRepositoryPort;
+  routingProvider: RoutingProviderPort;
+  rankingStrategy: RankingStrategy;
+  matchingEngineService: MatchingEngineService;
   authenticateMiddleware: RequestHandler;
 }
 
@@ -121,8 +142,43 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
   const bloodRequestService =
     overrides.bloodRequestService ??
     new BloodRequestService(bloodRequestRepository, hospitalRepository, eventBus, logger);
+
+  const candidateRepository =
+    overrides.candidateRepository ?? new MongoCandidateRepository();
+  const matchRunRepository =
+    overrides.matchRunRepository ?? new MongoMatchRunRepository();
+  const haversineProvider = new HaversineProvider();
+  const routingProvider =
+    overrides.routingProvider ??
+    (env.ORS_API_KEY
+      ? new OpenRouteServiceProvider({
+          apiKey: env.ORS_API_KEY,
+          fallbackProvider: haversineProvider,
+          logger,
+        })
+      : haversineProvider);
+
+  const rankingStrategy = overrides.rankingStrategy ?? new ProximityBaselineStrategy();
+
+  const matchingEngineService =
+    overrides.matchingEngineService ??
+    new MatchingEngineService(
+      candidateRepository,
+      matchRunRepository,
+      routingProvider,
+      bloodRequestRepository,
+      hospitalRepository,
+      eventBus,
+      rankingStrategy,
+      logger,
+    );
+
+  // Setup event listeners for matching
+  matchingEngineService.setupEventListeners();
+
   const bloodRequestController =
-    overrides.bloodRequestController ?? new BloodRequestController(bloodRequestService);
+    overrides.bloodRequestController ??
+    new BloodRequestController(bloodRequestService, matchingEngineService);
 
   const authenticateMiddleware =
     overrides.authenticateMiddleware ?? createAuthenticateMiddleware(tokenService);
@@ -152,6 +208,11 @@ export function createContainer(overrides: Partial<AppDependencies> = {}): AppDe
     bloodRequestRepository,
     bloodRequestService,
     bloodRequestController,
+    candidateRepository,
+    matchRunRepository,
+    routingProvider,
+    rankingStrategy,
+    matchingEngineService,
     authenticateMiddleware,
   };
 }

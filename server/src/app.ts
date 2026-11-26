@@ -82,6 +82,10 @@ export function createApp(deps: AppDependencies, options?: CreateAppOptions): Ex
     '/api/blood-requests',
     createBloodRequestRouter(deps.bloodRequestController, deps.authenticateMiddleware),
   );
+  app.use(
+    '/requests',
+    createBloodRequestRouter(deps.bloodRequestController, deps.authenticateMiddleware),
+  );
 
   // 10. Additional custom or test routes
   if (options?.routes) {
